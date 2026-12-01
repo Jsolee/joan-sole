@@ -17,7 +17,7 @@ export default function Hero() {
           <div data-intro className="pointer-events-auto mt-7 flex flex-wrap gap-3">
             <a
               href="#work"
-              className="press group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper shadow-[0_1px_0_0_rgb(255_255_255/0.12)_inset,0_10px_24px_-10px_rgb(23_21_15/0.5)] transition-colors duration-200 hover:bg-black"
+              className="press lift group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper"
             >
               See selected work
               <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -26,7 +26,7 @@ export default function Hero() {
             </a>
             <a
               href="#contact"
-              className="press inline-flex items-center rounded-full border border-ink/15 bg-paper/75 px-5 py-3 text-sm font-medium backdrop-blur-sm transition-colors duration-200 hover:border-ink/40"
+              className="press lift inline-flex items-center rounded-full border border-line bg-paper px-5 py-3 text-sm font-medium"
             >
               Get in touch
             </a>
@@ -36,13 +36,12 @@ export default function Hero() {
         <h1
           data-kinetic
           translate="no"
-          className="font-display pointer-events-auto -ml-[0.04em] whitespace-nowrap text-[clamp(4.25rem,17.2vw,20rem)] font-medium leading-[0.86] tracking-[-0.045em] max-sm:whitespace-normal max-sm:text-[27vw]"
+          className="font-display pointer-events-auto -ml-[0.04em] whitespace-nowrap text-[clamp(4.25rem,17.2vw,20rem)] font-medium leading-[0.88] tracking-[-0.02em] max-sm:whitespace-normal max-sm:text-[27vw]"
         >
           Joan Solé
         </h1>
 
-        <div data-intro-line className="mt-5 h-px bg-line md:mt-7" />
-        <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 font-mono text-xs md:flex md:justify-between">
+        <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:mt-10 md:flex md:justify-between">
           {proof.map(([k, v], i) => (
             <div key={k} data-intro className={`flex gap-2 ${i === 3 ? "max-md:hidden" : ""}`}>
               <dt className="text-mute">{k}</dt>

@@ -16,7 +16,6 @@ export type Project = {
   notes: string[];
   url?: string;
   visual: "picgenio" | "qusap" | "traingenio" | "ticket";
-  tint: string;
 };
 
 export const featured: Project[] = [
@@ -36,7 +35,6 @@ export const featured: Project[] = [
     ],
     url: "https://picgenio.ai",
     visual: "picgenio",
-    tint: "#e5683c",
   },
   {
     slug: "qusap",
@@ -54,7 +52,6 @@ export const featured: Project[] = [
     ],
     url: "https://qusap.com",
     visual: "qusap",
-    tint: "#2f9e62",
   },
   {
     slug: "traingenio",
@@ -70,7 +67,6 @@ export const featured: Project[] = [
       "The learner area: AI-generated daily quizzes, final exams and progress tracking.",
     ],
     visual: "traingenio",
-    tint: "#c99a2e",
   },
   {
     slug: "ticketing",
@@ -87,7 +83,6 @@ export const featured: Project[] = [
       "605 tests, including integration tests against a real database.",
     ],
     visual: "ticket",
-    tint: "#c23b1c",
   },
 ];
 

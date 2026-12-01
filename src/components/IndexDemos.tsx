@@ -224,7 +224,7 @@ export function VoiceDemo() {
 
   return (
     <Stage bg="#F3F2EF" loop={loop} wide={false}>
-      <div className="absolute inset-0 flex gap-[3cqw] bg-[radial-gradient(60%_70%_at_18%_45%,#E8E3FF_0%,transparent_70%),radial-gradient(50%_60%_at_85%_100%,#FFE7DA_0%,transparent_70%)] p-[3.5cqw] font-sans text-[#0B0B0C]">
+      <div className="absolute inset-0 flex gap-[3cqw] p-[3.5cqw] font-sans text-[#0B0B0C]">
         {/* the call */}
         <div className="flex w-[34cqw] shrink-0 flex-col items-center justify-between rounded-[3.4cqw] bg-[#0B0B0C] px-[2.4cqw] py-[3cqw] text-white shadow-[0_2.4cqw_4cqw_-2cqw_rgb(0_0_0/0.45)]">
           <div className="text-center">
@@ -436,10 +436,10 @@ export function RumiDemo() {
   const hot = new Set(["joan-talaia", "talaia-ep", "jo-joan"]);
   return (
     <Stage bg="#EDE6F6" loop={loop} wide={false}>
-      <div className="absolute inset-0 overflow-hidden font-sans" style={{ background: "linear-gradient(160deg,#EAE3F7 0%,#F6E8DD 55%,#F9EFE4 100%)" }}>
+      <div className="absolute inset-0 overflow-hidden font-sans" style={{ background: "#F1ECF3" }}>
         <div className="absolute -left-[10%] top-[20%] size-[50cqw] rounded-full bg-[#C9B6FF]/45 blur-[6cqw]" />
         <div className="absolute -right-[8%] bottom-[-10%] size-[46cqw] rounded-full bg-[#FFC6A8]/50 blur-[6cqw]" />
-        <div data-night className="absolute inset-0" style={{ background: "linear-gradient(160deg,#15173A 0%,#262352 60%,#3A2E5C 100%)" }} />
+        <div data-night className="absolute inset-0" style={{ background: "#1E1D45" }} />
 
         {/* menu bar */}
         <div data-menubar className="absolute inset-x-0 top-0 flex h-[4cqw] items-center justify-between bg-white/35 px-[2.4cqw] text-[1.3cqw] text-[#2B2A33] backdrop-blur-md">
@@ -451,7 +451,7 @@ export function RumiDemo() {
         </div>
 
         {/* the brain: his Obsidian vault */}
-        <div className="absolute bottom-[6%] left-[4%] top-[10%] w-[52%] overflow-hidden rounded-[1.8cqw] border border-white/10 bg-[#1E1E22] shadow-[0_2cqw_4cqw_-2cqw_rgb(20_10_40/0.6)]">
+        <div className="absolute bottom-[6%] left-[4%] top-[10%] w-[52%] overflow-hidden rounded-[1.8cqw] border border-white/10 bg-[#1E1E22] shadow-[0_2cqw_4cqw_-2cqw_rgb(0_0_0/0.5)]">
           <div className="flex h-[3.6cqw] items-center gap-[0.6cqw] border-b border-white/10 px-[1.4cqw]">
             {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
               <span key={c} className="size-[0.9cqw] rounded-full" style={{ background: c }} />
