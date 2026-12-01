@@ -8,15 +8,15 @@
 }
 
 @theme {
-  --color-paper: #f3f0e8;
-  --color-paper-2: #ebe7dd;
-  --color-ink: #17150f;
-  --color-ink-2: #23201a;
-  --color-ink-soft: #3f3b33;
-  --color-line: #d5d0c4;
-  --color-mute: #6b665d;
-  --color-signal: #c23b1c;
-  --color-ok: #1b6e40;
+  --color-paper: #dcdcd5;
+  --color-paper-2: #d1d1c9;
+  --color-ink: #121212;
+  --color-ink-2: #1e1e1e;
+  --color-ink-soft: #33332f;
+  --color-line: #bebeb6;
+  --color-mute: #52524c;
+  --color-signal: #2340c0;
+  --color-ok: #1a5f37;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
