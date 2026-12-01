@@ -261,3 +261,39 @@ h3 {
     transform: translate(-50%, -50%) scale(1.9);
   }
 }
+
+/* Palette preview: ?palette=cyanotype | salmon | newsprint */
+:root[data-palette="cyanotype"] {
+  color-scheme: dark;
+  --color-paper: #16365f;
+  --color-paper-2: #1c406e;
+  --color-ink: #eef2f7;
+  --color-ink-2: #dce4ef;
+  --color-ink-soft: #cdd6e4;
+  --color-line: #2e5283;
+  --color-mute: #a8b6cb;
+  --color-signal: #f3b23c;
+  --color-ok: #86d9a6;
+}
+:root[data-palette="salmon"] {
+  --color-paper: #eed7c5;
+  --color-paper-2: #e6cbb7;
+  --color-ink: #1c1a19;
+  --color-ink-2: #2a2624;
+  --color-ink-soft: #3e3530;
+  --color-line: #d4b5a0;
+  --color-mute: #634f44;
+  --color-signal: #0b5f5f;
+  --color-ok: #1a5e33;
+}
+:root[data-palette="newsprint"] {
+  --color-paper: #dcdcd5;
+  --color-paper-2: #d1d1c9;
+  --color-ink: #121212;
+  --color-ink-2: #1e1e1e;
+  --color-ink-soft: #33332f;
+  --color-line: #bebeb6;
+  --color-mute: #52524c;
+  --color-signal: #2340c0;
+  --color-ok: #1a5f37;
+}

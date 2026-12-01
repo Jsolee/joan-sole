@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem("motion")==="off")d.dataset.motion="off";var p=new URLSearchParams(location.search).get("palette");if(p)d.dataset.palette=p}catch(e){}`,
           }}
         />
       </head>
