@@ -2,9 +2,9 @@
 @import "lenis/dist/lenis.css";
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-archivo), var(--font-geist), sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-archivo), ui-sans-serif, sans-serif;
 }
 
 @theme {
@@ -12,11 +12,13 @@
   --color-paper-2: #ebe7dd;
   --color-ink: #17150f;
   --color-ink-2: #23201a;
+  --color-ink-soft: #3f3b33;
   --color-line: #d5d0c4;
   --color-mute: #6b665d;
   --color-signal: #c23b1c;
+  --color-ok: #1f7a48;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -37,7 +39,6 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.65;
-  font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
 }
 
@@ -89,16 +90,6 @@ h3 {
   animation-play-state: paused !important;
 }
 
-/* Fixed grain: one GPU layer, never repaints while scrolling */
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* Preloader falls away on its own if JS never arrives */
 .preloader {
   animation: preloader-fallback 0.4s 8s var(--ease-out-quart) forwards;
@@ -122,10 +113,19 @@ h3 {
 }
 
 .press {
-  transition: transform 160ms var(--ease-out-quart);
+  transition:
+    transform 160ms var(--ease-out-quart),
+    translate 300ms var(--ease-out-expo),
+    box-shadow 300ms var(--ease-out-expo);
 }
 .press:active {
   transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  }
 }
 
 /* Illustrations */

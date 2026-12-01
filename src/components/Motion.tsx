@@ -80,7 +80,6 @@ function intro(lenis: Lenis) {
   lenis.stop();
   gsap.set(chars, { yPercent: 115 });
   gsap.set("[data-intro]", { y: 24, opacity: 0 });
-  gsap.set("[data-intro-line]", { scaleX: 0, transformOrigin: "left" });
   gsap.set("[data-nav]", { opacity: 0 });
 
   const n = { v: 0 };
@@ -126,7 +125,6 @@ function intro(lenis: Lenis) {
         .set(pre, { display: "none" });
     }
     tl.to("[data-intro]", { y: 0, opacity: 1, duration: 1.2, stagger: 0.08 }, "<0.2")
-      .to("[data-intro-line]", { scaleX: 1, duration: 1.6 }, "<")
       .to("[data-nav]", { opacity: 1, duration: 0.8, ease: "power1.out" }, "<")
       .add(() => lenis.start(), "<");
     if (skip) tl.progress(1, false);

@@ -55,7 +55,7 @@ export default function Composer({ email }: { email: string }) {
     <form
       ref={form}
       onSubmit={send}
-      className="relative w-full overflow-hidden rounded-[1.25rem] bg-paper text-ink shadow-[0_1px_0_0_rgb(255_255_255/0.8)_inset,0_30px_60px_-24px_rgb(60_14_4/0.55),0_8px_16px_-8px_rgb(60_14_4/0.3)] md:rotate-[1.2deg]"
+      className="relative w-full overflow-hidden rounded-[1.25rem] bg-paper text-ink shadow-[0_8px_40px_rgba(0,0,0,0.12)] md:rotate-[1.2deg]"
     >
       <div className="flex items-center justify-between border-b border-ink/10 px-5 py-3">
         <span className="text-sm font-medium">New message</span>
@@ -109,12 +109,12 @@ export default function Composer({ email }: { email: string }) {
       <div className="flex items-center justify-between gap-3 border-t border-ink/10 px-4 py-3">
         <button
           type="submit"
-          className="press inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-sm font-medium text-paper transition-colors duration-200 hover:bg-[#a8321a]"
+          className="press lift inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-sm font-medium text-paper"
         >
           Open in your email app
           <kbd className="hidden rounded bg-paper/20 px-1.5 font-mono text-[0.7rem] sm:inline">⌘&nbsp;↵</kbd>
         </button>
-        <button type="button" onClick={copy} className="press rounded-full px-3 py-2.5 font-mono text-xs text-mute transition-colors hover:text-ink">
+        <button type="button" onClick={copy} className="press rounded-full px-3 py-2.5 text-sm text-mute transition-colors hover:text-ink">
           <span aria-hidden>{copied ? "Copied" : "Copy address"}</span>
           <span className="sr-only" aria-live="polite">
             {copied ? "Email address copied" : "Copy email address"}

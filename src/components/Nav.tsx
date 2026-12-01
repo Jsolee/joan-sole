@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { contact } from "@/content";
-import Clock from "./Clock";
 
 const links = [
   { label: "Work", href: "#work", sections: ["work", "index"] },
@@ -78,23 +77,20 @@ export default function Nav() {
 
   return (
     <>
-      {/* At the top of the page: a quiet row that inverts over whatever is behind it */}
+      {/* At the top of the page: a quiet row */}
       <div
         data-nav
         inert={scrolled}
-        className="fixed inset-x-0 top-0 z-50 text-paper mix-blend-difference transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]"
+        className="fixed inset-x-0 top-0 z-50 text-ink transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]"
         style={{ opacity: scrolled ? 0 : 1, transform: scrolled ? "translateY(-100%)" : "none" }}
       >
-        <div className="gutter flex items-center justify-between py-4 font-mono text-xs">
+        <div className="gutter flex items-center justify-between gap-4 whitespace-nowrap py-4 text-xs sm:text-sm">
           <a href="#top" className="py-1.5" translate="no">
             <span className="roll">
               <span>Joan Solé</span>
             </span>
           </a>
-          <span className="hidden gap-2 opacity-60 md:flex">
-            Barcelona <Clock />
-          </span>
-          <ul className="flex gap-5 sm:gap-7">
+          <ul className="flex gap-4 sm:gap-7">
             {[...links, { label: "Contact", href: "#contact" }].map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="group block py-1.5">
@@ -120,14 +116,14 @@ export default function Nav() {
         <nav
           aria-label="Main"
           inert={!scrolled}
-          className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full border border-ink/10 bg-paper/80 p-1.5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.7),0_12px_32px_-12px_rgb(23_21_15/0.28),0_2px_6px_-2px_rgb(23_21_15/0.12)] backdrop-blur-xl transition-[opacity,transform] duration-700 ease-[var(--ease-drawer)] sm:w-auto"
+          className="pointer-events-auto flex w-full items-center justify-between gap-1 rounded-full border border-line bg-paper p-1.5 shadow-[0_8px_40px_rgba(0,0,0,0.08)] transition-[opacity,transform] duration-700 ease-[var(--ease-drawer)] sm:w-auto"
           style={{
             opacity: scrolled ? 1 : 0,
             transform: scrolled ? "none" : "translateY(-140%) scale(0.96)",
           }}
         >
           <a href="#top" className="flex items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-3">
-            <span className="relative size-8 overflow-hidden rounded-full bg-paper-2 ring-1 ring-ink/10">
+            <span className="relative size-8 overflow-hidden rounded-full bg-paper-2">
               <Image src="/avatar.webp" alt="" fill sizes="32px" className="object-cover" />
             </span>
             <span className="text-sm font-medium" translate="no">
@@ -139,7 +135,7 @@ export default function Nav() {
             <ul ref={list} className="flex">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="block rounded-full px-4 py-2 text-sm text-ink/65 transition-colors duration-200 hover:text-ink">
+                  <a href={l.href} className="block rounded-full px-4 py-2 text-sm text-mute transition-colors duration-200 hover:text-ink">
                     {l.label}
                   </a>
                 </li>
@@ -163,14 +159,14 @@ export default function Nav() {
             href={contact.cv}
             target="_blank"
             rel="noopener"
-            className="press hidden items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2 text-sm transition-colors duration-200 hover:border-ink/40 sm:inline-flex"
+            className="press lift hidden items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm sm:inline-flex"
           >
             CV
             <DownloadIcon />
           </a>
           <a
             href="#contact"
-            className="press hidden rounded-full bg-signal px-4 py-2 text-sm text-paper transition-colors duration-200 hover:bg-[#a8321a] sm:inline-flex"
+            className="press lift hidden rounded-full bg-signal px-4 py-2 text-sm text-paper sm:inline-flex"
           >
             Let’s talk
           </a>
@@ -198,7 +194,7 @@ export default function Nav() {
         style={{ clipPath: open ? "inset(0 0 0 0)" : "inset(0 0 100% 0)" }}
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs text-paper/60" translate="no">
+          <span className="text-sm" translate="no">
             Joan Solé
           </span>
           <button ref={closeBtn} type="button" onClick={() => setOpen(false)} className="press rounded-full border border-paper/25 px-4 py-2 text-sm">
@@ -211,7 +207,7 @@ export default function Nav() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="font-display block py-1 text-[17vw] leading-[0.95] tracking-[-0.04em] transition-transform duration-700 ease-[var(--ease-out-expo)]"
+                className="font-display block py-1 text-[17vw] leading-[0.95] tracking-[-0.02em] transition-transform duration-700 ease-[var(--ease-out-expo)]"
                 style={{ transform: open ? "none" : "translateY(105%)", transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
               >
                 {l.label}
@@ -219,7 +215,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-sm text-paper/70">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-sm">
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.cv} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full border border-paper/25 px-4 py-2 text-paper">
             CV (PDF)

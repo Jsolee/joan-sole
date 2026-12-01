@@ -327,19 +327,19 @@ const spin = (s: StateName, t: number, mx: number, my: number, hero: number): Ve
 
 // HUD anchors (particle indices) and labels, igloo-style.
 const hudText: Partial<Record<StateName, string[]>> = {
-  knot: ["01 Schema", "02 API", "03 Interface", "04 Motion"],
-  portrait: ["Joan Solé", "Barcelona, 41.39° N", "FIB · UPC", "TheEtailers"],
+  knot: ["Schema", "API", "Interface", "Motion"],
+  portrait: ["Joan Solé", "Barcelona", "FIB · UPC", "TheEtailers"],
 };
 
-const sections: [id: string, label: string, state: StateName | null][] = [
-  ["top", "01 Joan Solé", "knot"],
-  ["about", "02 About", "portrait"],
-  ["work", "03 Selected work", "dust"],
-  ["index", "04 Also built", "dust"],
-  ["capabilities", "05 What I do", null],
-  ["how", "06 How I work", "dust"],
-  ["experience", "07 Experience", "dust"],
-  ["contact", "08 Contact", "dust"],
+const sections: [id: string, state: StateName | null][] = [
+  ["top", "knot"],
+  ["about", "portrait"],
+  ["work", "dust"],
+  ["index", "dust"],
+  ["capabilities", null],
+  ["how", "dust"],
+  ["experience", "dust"],
+  ["contact", "dust"],
 ];
 const disciplineShapes: StateName[] = ["layers", "database", "phone", "mind"];
 
@@ -364,15 +364,17 @@ declare global {
   }
 }
 
-const rgb = (hex: number) => [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255] as const;
+// Colors come from the CSS tokens, so a palette swap reaches the WebGL scene too.
+const token = (name: string) => {
+  const hex = parseInt(getComputedStyle(document.documentElement).getPropertyValue(name).trim().slice(1), 16);
+  return [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255] as const;
+};
 
 export default function Scene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hudRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<SVGPolylineElement>(null);
   const pinRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const sectionRef = useRef<HTMLSpanElement>(null);
-  const sectionWrapRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -486,9 +488,9 @@ export default function Scene() {
           uName: { value: ctl.name },
           uShift: { value: 0 },
           uInkMix: { value: 1 },
-          uInk: { value: new THREE.Vector3(...rgb(0x17150f)) },
-          uPaper: { value: new THREE.Vector3(...rgb(0xf3f0e8)) },
-          uSignal: { value: new THREE.Vector3(...rgb(0xc23b1c)) },
+          uInk: { value: new THREE.Vector3(...token("--color-ink")) },
+          uPaper: { value: new THREE.Vector3(...token("--color-paper")) },
+          uSignal: { value: new THREE.Vector3(...token("--color-signal")) },
         },
       });
       const post = new THREE.Scene();
@@ -788,7 +790,7 @@ export default function Scene() {
         }),
       );
       if (!reduced) {
-        for (const [id, label, state] of sections) {
+        for (const [id, state] of sections) {
           const el = document.getElementById(id);
           if (!el) continue;
           triggers.push(
@@ -797,10 +799,7 @@ export default function Scene() {
               start: "top 55%",
               end: "bottom 55%",
               onToggle: (self) => {
-                if (!self.isActive) return;
-                if (sectionRef.current) scramble(sectionRef.current, `// ${label}`);
-                if (sectionWrapRef.current) sectionWrapRef.current.style.opacity = id === "top" ? "0" : "1";
-                if (state) request(state);
+                if (self.isActive && state) request(state);
               },
             }),
           );
@@ -852,7 +851,7 @@ export default function Scene() {
 
       <div ref={hudRef} aria-hidden className="pointer-events-none fixed inset-0 -z-[1] hidden transition-opacity duration-500 md:block" style={{ opacity: 0 }}>
         <svg className="absolute inset-0 h-full w-full">
-          <polyline ref={lineRef} fill="none" stroke="#17150f" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="2 4" />
+          <polyline ref={lineRef} fill="none" className="stroke-ink" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="2 4" />
         </svg>
         {[0, 1, 2, 3].map((i) => (
           <div
@@ -860,7 +859,7 @@ export default function Scene() {
             ref={(el) => {
               pinRefs.current[i] = el;
             }}
-            className="absolute left-0 top-0 flex items-start gap-2 font-mono text-[11px] leading-none text-ink"
+            className="absolute left-0 top-0 flex items-start gap-2 text-xs leading-none text-ink"
           >
             <span className="mt-px size-2 shrink-0 rounded-full border border-ink bg-paper" />
             <span className="mt-[-3px] flex items-center gap-1.5 bg-paper/80 px-1 py-0.5">
@@ -871,14 +870,6 @@ export default function Scene() {
         ))}
       </div>
 
-      <div
-        ref={sectionWrapRef}
-        aria-hidden
-        className="pointer-events-none fixed bottom-5 left-[var(--gutter)] z-40 hidden font-mono text-xs text-paper mix-blend-difference transition-opacity duration-500 md:block"
-        style={{ opacity: 0 }}
-      >
-        <span ref={sectionRef} />
-      </div>
       <div aria-hidden className="pointer-events-none fixed right-3 top-1/2 z-40 hidden h-36 w-px -translate-y-1/2 bg-paper/30 mix-blend-difference md:block">
         <div ref={progressRef} className="h-full w-full origin-top bg-paper" style={{ transform: "scaleY(0)" }} />
       </div>

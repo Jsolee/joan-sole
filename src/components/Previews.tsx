@@ -3,11 +3,6 @@ import { RumiDemo, TalaiaDemo, VoiceDemo } from "./IndexDemos";
 
 // Decorative stand-ins for work that has no public screenshot. All aria-hidden.
 
-const dots = (color: string, size = 10) => ({
-  backgroundImage: `radial-gradient(${color} 1.2px, transparent 1.6px)`,
-  backgroundSize: `${size}px ${size}px`,
-});
-
 export function Ticket() {
   // Deterministic fake QR: a seeded pattern plus the three finder squares.
   const n = 21;
@@ -29,8 +24,7 @@ export function Ticket() {
 
   return (
     <div aria-hidden className="relative grid h-full w-full place-items-center overflow-hidden bg-ink-2">
-      <div className="absolute inset-0 opacity-40" style={dots("#c23b1c80", 14)} />
-      <div className="relative w-[min(72%,20rem,36dvh)] rotate-[-4deg] rounded-[1.25rem] bg-paper p-5 text-ink shadow-[0_40px_80px_-30px_#c23b1c99] sm:p-7">
+      <div className="relative w-[min(72%,20rem,36dvh)] rotate-[-4deg] rounded-[1.25rem] bg-paper p-5 text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:p-7">
         <div className="flex items-baseline justify-between font-mono text-[0.7rem] text-ink/60">
           <span>Saturday · 23:30</span>
           <span>No. 0418</span>

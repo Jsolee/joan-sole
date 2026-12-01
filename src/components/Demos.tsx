@@ -341,7 +341,7 @@ export function PicgenioDemo() {
     <Stage bg="#efeaf7" loop={loop}>
       <div
         data-body
-        className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.6cqw] border border-[#ece9f5] bg-[#fbf9ff] font-sans text-[#0E0E0E] shadow-[0_2cqw_5cqw_-2cqw_rgb(79_53_255/0.25)]"
+        className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.6cqw] border border-[#ece9f5] bg-[#fbf9ff] font-sans text-[#0E0E0E] shadow-[0_2cqw_5cqw_-2cqw_rgb(0_0_0/0.12)]"
       >
         <div className="flex h-[7cqw] shrink-0 items-center justify-between border-b border-[#ece9f5] px-[2.6cqw]">
           <span className="flex items-center gap-[0.8cqw] text-[1.8cqw] font-bold tracking-[-0.03em]">
@@ -351,7 +351,7 @@ export function PicgenioDemo() {
           <span className="relative flex rounded-full bg-[#f1eefb] p-[0.4cqw] text-[1.25cqw] font-medium">
             <span
               data-pill
-              className="absolute inset-y-[0.4cqw] left-[0.4cqw] w-[9cqw] rounded-full bg-white shadow-[0_0.2cqw_0.6cqw_rgb(79_53_255/0.15)]"
+              className="absolute inset-y-[0.4cqw] left-[0.4cqw] w-[9cqw] rounded-full bg-white shadow-[0_0.2cqw_0.6cqw_rgb(0_0_0/0.1)]"
             />
             {["Imagen", "Vídeo", "Storyboard"].map((t, i) => (
               <span
@@ -481,9 +481,6 @@ export function PicgenioDemo() {
                     </span>
                   ))}
                 </div>
-                <span className="absolute left-[1.2cqw] top-[1.2cqw] rounded-full bg-black/55 px-[1cqw] py-[0.3cqw] text-[1cqw] font-medium text-white">
-                  Kling · 5 s
-                </span>
               </div>
               <div className="flex items-center gap-[1cqw]">
                 <span className="shrink-0 text-[1.1cqw] font-semibold">
@@ -696,7 +693,7 @@ export function QusapDemo() {
         />
 
         {/* teacher console */}
-        <div className="absolute bottom-0 left-0 top-0 flex w-[66cqw] flex-col gap-[1.4cqw] rounded-[1.6cqw] border border-[#dbe1dd] bg-[#fefffe] p-[2.4cqw] shadow-[0_2cqw_4cqw_-2cqw_rgb(0_98_45/0.3)]">
+        <div className="absolute bottom-0 left-0 top-0 flex w-[66cqw] flex-col gap-[1.4cqw] rounded-[1.6cqw] border border-[#dbe1dd] bg-[#fefffe] p-[2.4cqw] shadow-[0_2cqw_4cqw_-2cqw_rgb(0_0_0/0.14)]">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-[0.6cqw] text-[1.9cqw] font-extrabold tracking-[-0.03em]">
               <Brot className="w-[2.6cqw]" />
@@ -1115,7 +1112,7 @@ export function TraingenioDemo() {
     <Stage bg="#e3e9de" loop={loop}>
       <div
         data-body
-        className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.6cqw] border border-[#D6DDCE] bg-[#F7F9F5] font-sans text-[#091504] shadow-[0_0.2cqw_0.4cqw_rgb(9_21_4/0.06),0_2.4cqw_5cqw_-2cqw_rgb(51_116_24/0.35)]"
+        className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.6cqw] border border-[#D6DDCE] bg-[#F7F9F5] font-sans text-[#091504] shadow-[0_0.2cqw_0.4cqw_rgb(0_0_0/0.03),0_2.4cqw_5cqw_-2cqw_rgb(0_0_0/0.14)]"
       >
         {/* top bar */}
         <div className="flex h-[6cqw] shrink-0 items-center justify-between border-b border-[#D6DDCE] bg-white/70 px-[2.2cqw]">
@@ -1297,9 +1294,6 @@ export function TraingenioDemo() {
                   </span>
                 ))}
               </div>
-              <span className="font-mono text-[0.9cqw] text-[#56604F]">
-                4 escenas · 1:24
-              </span>
             </div>
 
             <div className="relative aspect-video w-full overflow-hidden rounded-[1.2cqw] bg-[#0f1c0b] shadow-[0_1.4cqw_3cqw_-1.6cqw_rgb(9_21_4/0.6)]">
