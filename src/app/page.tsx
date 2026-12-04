@@ -1,261 +1,155 @@
 import Image from "next/image";
-import Composer from "@/components/Composer";
+import Decks from "@/components/Decks";
+import Film from "@/components/Film";
+import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import HowIWork from "@/components/HowIWork";
+import Lanyard from "@/components/Lanyard";
+import Lineup from "@/components/Lineup";
+import Loader from "@/components/Loader";
 import Motion from "@/components/Motion";
-import MotionToggle from "@/components/MotionToggle";
 import Nav from "@/components/Nav";
-import Scene from "@/components/Scene";
-import Work, { Arrow } from "@/components/Work";
-import WorkIndex from "@/components/WorkIndex";
-import { contact, disciplines, experience, marquee } from "@/content";
+import Pass, { QR } from "@/components/Pass";
+import Passport from "@/components/Passport";
+import WorkRows from "@/components/WorkRows";
+import { about, bySlug, decks, films, lineup, marquee, site } from "@/content";
+import { qrCells } from "@/lib/qr";
+
+const deckStyle: Record<string, [string, string]> = {
+  scachs: ["#e7b96c", "#7a5a1e"],
+  batty: ["#6E58BE", "#4b3b8f"],
+  bitllets: ["#1fbf4a", "#1d6b2f"],
+  traingenio: ["#5DD62C", "#2f6b14"],
+};
+
+const ticket = (
+  <svg viewBox="0 0 38 22" aria-hidden>
+    <path d="M3 2h32a1 1 0 0 1 1 1v5a3 3 0 0 0 0 6v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5a3 3 0 0 0 0-6V3a1 1 0 0 1 1-1z" fill="#dcff4f" />
+    <path d="M26 5v12" stroke="#0b0d17" strokeWidth="1.5" strokeDasharray="2 2" />
+  </svg>
+);
 
 export default function Home() {
+  const load = qrCells(site.url);
+  const acts = lineup.flatMap((t) => t.slugs.map((s) => ({ slug: s, name: bySlug[s].short ?? bySlug[s].name, kind: bySlug[s].kind, tier: t.tier })));
+  const passes = Object.fromEntries(acts.map((a) => [a.slug, <Pass key={a.slug} p={bySlug[a.slug]} />]));
+  const deckData = decks.map((s) => {
+    const p = bySlug[s];
+    return {
+      slug: s,
+      name: p.name,
+      status: p.status ?? "",
+      screens: p.deck ?? [],
+      border: deckStyle[s][0],
+      label: deckStyle[s][1],
+      stores: p.links.filter((l) => /App Store|Google Play/.test(l.label)),
+    };
+  });
+
   return (
     <>
-      <a
-        href="#about"
-        className="fixed left-3 top-3 z-[80] -translate-y-16 rounded-full bg-ink px-4 py-2 text-sm text-paper focus-visible:translate-y-0"
-      >
-        Skip to content
+      <a className="skip" href="#lineup">
+        Skip to the work
       </a>
-      <Preloader />
-      <Scene />
+      <Loader size={load.size} cells={load.cells} />
       <Nav />
+      <Motion />
       <main>
         <Hero />
-        <About />
-        <Work />
-        <WorkIndex />
-        <Marquee />
-        <Capabilities />
-        <HowIWork />
-        <Experience />
-        <Contact />
-      </main>
-      <Motion />
-    </>
-  );
-}
+        <Lineup acts={acts} passes={passes} />
 
-function Preloader() {
-  return (
-    <div aria-hidden className="preloader gutter fixed inset-0 z-[70] flex flex-col justify-between bg-ink py-5 text-sm text-paper">
-      <div className="flex justify-between">
-        <span>Joan Solé</span>
-        <span>Portfolio 2026</span>
-      </div>
-      <span className="seed absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal" />
-      <div className="flex items-end justify-between gap-6">
-        <span>Fullstack developer, Barcelona</span>
-        <span className="flex items-center gap-4">
-          <span className="hidden gap-[5px] sm:flex">
-            {Array.from({ length: 24 }, (_, i) => (
-              <span key={i} data-dot className="size-1 rounded-full bg-paper/15 transition-colors duration-150 [&.on]:bg-paper" />
-            ))}
-          </span>
-          <span data-count className="tabular-nums text-paper">
-            000
-          </span>
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function About() {
-  return (
-    <section id="about" aria-labelledby="about-title" className="gutter relative pb-28 pt-32 md:min-h-[115dvh] md:pb-40 md:pt-48">
-      <h2 id="about-title" className="sr-only">
-        About
-      </h2>
-      <div className="grid gap-10 md:grid-cols-12">
-        <figure data-fade className="md:hidden">
-          <div className="relative aspect-[4/5] w-28 overflow-hidden sm:w-36">
-            <Image src="/portrait-dots.webp" alt="Portrait of Joan Solé" fill sizes="144px" className="object-cover" />
-          </div>
-        </figure>
-        <div className="md:col-span-7">
-          <p
-            data-scrub-words
-            className="font-display text-[clamp(1.75rem,3.3vw,3.4rem)] leading-[1.1] tracking-[-0.01em]"
-          >
-            I&rsquo;m Joan. I build generative AI products at <span translate="no">TheEtailers</span> and study
-            Computer Engineering at FIB. A lot of my favorite work never shows up in a screenshot, like a security
-            policy on every table or a polling loop that stopped flooding the database. The rest is type and motion,
-            which I fuss over more than I probably should.
-          </p>
-          <dl className="mt-16 grid gap-8 text-[0.95rem] leading-relaxed sm:grid-cols-3 md:mt-24">
-            {[
-              ["Education", "Computer Engineering at FIB, Universitat Politècnica de Catalunya."],
-              ["Languages", "Catalan and Spanish, native. English, C1."],
-              [
-                "Workflow",
-                "I build with Claude Code and keep a knowledge base of decisions, incidents and lessons that every project adds to.",
-              ],
-            ].map(([k, v]) => (
-              <div key={k} data-fade>
-                <dt className="text-sm font-medium">{k}</dt>
-                <dd className="mt-2 text-pretty text-ink-soft">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Marquee() {
-  const row = [...marquee, ...marquee];
-  return (
-    <div aria-hidden className="overflow-hidden py-10 md:py-16">
-      {(["ltr", "rtl"] as const).map((dir) => (
-        <div key={dir} data-marquee={dir} className="flex w-max items-center">
-          {row.map((w, i) => (
-            <span key={i} className="flex items-center">
-              <span
-                className={`font-display px-6 text-[clamp(2.75rem,7.5vw,7rem)] leading-[1.05] tracking-[-0.02em] md:px-12 ${
-                  dir === "rtl" ? "text-transparent [-webkit-text-stroke:1px_var(--color-mute)]" : "text-ink"
-                }`}
-                style={dir === "rtl" ? undefined : { ["--wdth" as string]: 112 }}
-              >
+        <div className="marq dark" aria-hidden>
+          <div>
+            {[...marquee, ...marquee].map((w, i) => (
+              <span key={i}>
                 {w}
+                {ticket}
               </span>
-            </span>
-          ))}
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  );
-}
 
-function Capabilities() {
-  return (
-    <section id="capabilities" aria-labelledby="cap-title" className="gutter pb-24 pt-28 md:pb-36 md:pt-44">
-      <div className="grid gap-10 md:grid-cols-12">
-        <div className="self-start md:sticky md:top-28 md:col-span-4">
-          <h2 id="cap-title" data-reveal className="font-display text-balance text-[clamp(2.5rem,6vw,6rem)] leading-[0.92] tracking-[-0.02em]">
-            What I do
+        <Lanyard />
+        <WorkRows />
+
+        <section id="apps" className="apps light g" aria-labelledby="apps-title">
+          <h2 id="apps-title" className="h2">
+            Apps
           </h2>
-          <p data-fade className="mt-6 max-w-[34ch] text-ink-soft">
-            I work across the stack. The projects I enjoy most need a careful interface and a database that
-            won&rsquo;t fall over.
+          <p className="sub">Four apps live on the App Store, and Traingenio on Google Play too. These are their real store screens.</p>
+          <Decks decks={deckData} />
+          <p className="hint">
+            <span className="m">Click a deck to flip through it.</span>
+            <span className="t">Tap a deck to flip through it.</span>
           </p>
-        </div>
-        <ul className="space-y-16 md:col-span-7 md:col-start-6 md:space-y-24 md:pt-4">
-          {disciplines.map((d) => (
-            <li key={d.title} data-fade>
-              <h3 className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight">{d.title}</h3>
-              <p className="mt-3 max-w-[52ch] text-pretty text-ink-soft">{d.body}</p>
-              <p className="mt-4 text-sm text-mute">{d.tools.join(", ")}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+        </section>
 
-function Experience() {
-  const rows = [
-    ...experience,
-    {
-      years: "2021 – now",
-      org: "FIB · UPC",
-      role: "B.Sc. Computer Engineering",
-      note: "Universitat Politècnica de Catalunya, in progress.",
-    },
-  ];
-  return (
-    <section id="experience" aria-labelledby="exp-title" className="gutter pb-32 md:pb-48">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-16">
-        <h2 id="exp-title" data-reveal className="font-display text-[clamp(2.5rem,6vw,6rem)] leading-[0.92] tracking-[-0.02em]">
-          Experience
-        </h2>
-        <a
-          data-fade
-          href={contact.cv}
-          target="_blank"
-          rel="noopener"
-          className="press lift group inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-5 pr-2 text-sm font-medium text-paper"
-        >
-          Full CV
-          <span className="text-paper">PDF, 76&nbsp;KB</span>
-          <span className="grid size-8 place-items-center rounded-full bg-paper/10 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-y-0.5">
-            <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
-            </svg>
-          </span>
-        </a>
-      </div>
-      <ul className="space-y-10 md:space-y-12">
-        {rows.map((r) => (
-          <li key={r.org} data-fade className="grid gap-x-6 gap-y-1 md:grid-cols-12 md:items-baseline">
-            <span className="text-sm tabular-nums text-mute md:col-span-2">{r.years}</span>
-            <span translate="no" className="font-display text-[clamp(1.6rem,2.8vw,2.6rem)] leading-tight md:col-span-4">
-              {r.org}
-            </span>
-            <span className="md:col-span-3">{r.role}</span>
-            <span className="text-[0.95rem] text-ink-soft md:col-span-3">{r.note}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+        <section id="films" className="films dark g" aria-labelledby="films-title">
+          <h2 id="films-title" className="h2">
+            In motion
+          </h2>
+          <p className="sub">Short cuts from the launch films of the real products.</p>
+          <div className="reels">
+            {films.map((s) => {
+              const f = bySlug[s].film!;
+              return (
+                <figure key={s} className="reel">
+                  <Film f={f} />
+                  <figcaption>
+                    <b>{f.title}</b>
+                    <span translate="no">{bySlug[s].name}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
 
-function Contact() {
-  const links = [
-    ["LinkedIn", contact.linkedin],
-    ["GitHub", contact.github],
-    ["CV (PDF)", contact.cv],
-  ];
-  return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-signal text-paper">
-      <div className="gutter relative flex min-h-[100dvh] flex-col pb-6 pt-28 md:pt-36">
-        <h2
-          id="contact-title"
-          data-reveal
-          className="font-display text-[clamp(4.5rem,16vw,17rem)] font-medium leading-[0.86] tracking-[-0.02em]"
-        >
-          Let&rsquo;s talk
-        </h2>
+        <Passport />
+        <HowIWork />
 
-        <div className="mt-12 grid items-start gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
-            <p className="max-w-[34ch] text-pretty text-lg leading-snug md:text-xl">
-              Hiring, building something, or curious how the dots on this page work? Write to me. I answer every
-              email.
-            </p>
-            <a
-              href={`mailto:${contact.email}`}
-              className="link-line font-display mt-6 inline-block break-all text-[clamp(1.5rem,2.6vw,2.5rem)] leading-tight"
-            >
-              {contact.email}
+        <section id="contact" className="contact light g" aria-labelledby="contact-title">
+          <div>
+            <p className="ask">Got a role, a project or a door that needs scanning?</p>
+            <h2 id="contact-title" className="sr">
+              Contact
+            </h2>
+            <a className="bigtalk" href={`mailto:${site.email}`}>
+              Let’s talk
             </a>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-              {links.map(([label, href]) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 py-1">
-                    {label}
-                    <Arrow />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <a className="mail" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            <p className="sub">{about}</p>
           </div>
-          <div data-fade className="md:col-span-6 md:col-start-7 md:-mt-[5vw]">
-            <Composer email={contact.email} />
-          </div>
-        </div>
-
-        <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-16 text-sm max-md:mt-20">
-          <span>© 2026 Joan Solé, Barcelona</span>
-          <MotionToggle />
-          <span>Next.js, GSAP and three.js. Set in Archivo.</span>
-        </footer>
-      </div>
-    </section>
+          <article className="pass" style={{ ["--pb" as string]: "#0b0d17", ["--pf" as string]: "#f1f1ea", maxWidth: 440 }} aria-label="Contact pass">
+            <div className="ph">
+              <Image src="/portrait.webp" alt="" width={32} height={32} style={{ objectFit: "cover", filter: "grayscale(1)" }} />
+              <b translate="no">Joan Solé</b>
+              <span>{site.city}</span>
+            </div>
+            <dl className="fields">
+              <div className="w">
+                <dt>Email</dt>
+                <dd>{site.email}</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>{site.role}</dd>
+              </div>
+              <div>
+                <dt>Studies</dt>
+                <dd>FIB, UPC</dd>
+              </div>
+            </dl>
+            <div className="code">
+              <QR text={`mailto:${site.email}`} />
+              <p>Scan to write to me</p>
+            </div>
+          </article>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

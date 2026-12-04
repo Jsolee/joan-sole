@@ -22,18 +22,18 @@ export default async function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#dcdcd5",
-          color: "#121212",
+          background: "#0b0d17",
+          color: "#f1f1ea",
           position: "relative",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 64, flex: 1 }}>
-          <div style={{ display: "flex", fontSize: 24, color: "#2340c0" }}>joan-sole.com</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#dcff4f" }}>joan-sole.com</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 150, letterSpacing: -3, lineHeight: 0.9 }}>Joan</span>
             <span style={{ fontSize: 150, letterSpacing: -3, lineHeight: 0.9 }}>Solé</span>
-            <span style={{ fontSize: 30, color: "#52524c", marginTop: 36 }}>Fullstack developer</span>
-            <span style={{ fontSize: 30, color: "#52524c", marginTop: 4 }}>Generative AI products, Barcelona</span>
+            <span style={{ fontSize: 30, color: "#a9b0c9", marginTop: 36 }}>Fullstack developer, Barcelona</span>
+            <span style={{ fontSize: 30, color: "#a9b0c9", marginTop: 4 }}>AI products, club ticketing, App Store apps</span>
           </div>
         </div>
         <img src={src} width={448} height={560} alt="" style={{ position: "absolute", right: 24, bottom: 0 }} />
