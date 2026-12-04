@@ -74,11 +74,17 @@ html[data-seen] .loader { display: none; }
 .fl {
   --zt: calc(var(--z) + var(--t, 0));
   position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform, opacity;
-  transform: translate(-50%, -50%) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(calc(var(--x) * 1px), calc(var(--y) * 1px), calc(var(--zt) * 1px)) rotate(var(--r));
+  transform: translate(-50%, -50%) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(calc(var(--x) * var(--sx, 1) * 1px), calc(var(--y) * 1px), calc(var(--zt) * 1px)) rotate(var(--r)) scale(var(--sc, 1));
   opacity: calc(clamp(0, (500 - var(--zt)) / 200, 1) * clamp(0, (var(--zt) + 2600) / 600, 1));
 }
 .fl > * { animation: bob var(--d) ease-in-out infinite alternate; }
 @keyframes bob { to { translate: 0 -14px; rotate: 1.5deg; } }
+/* the stage was laid out at 1440px wide; narrow screens pull the passes in and shrink them */
+@media (max-width: 900px) {
+  .world { --sx: 0.55; --sc: 0.8; }
+  .say { background: radial-gradient(closest-side, #0b0d17f2 40%, #0b0d1700) center / 100% 42% no-repeat; }
+}
+@media (max-width: 600px) { .world { --sx: 0.3; --sc: 0.62; } }
 .fl img { border-radius: 14px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4); }
 .mini { width: 180px; border-radius: 12px; overflow: hidden; background: var(--pb); color: var(--pf); box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4); }
 .mini b { display: block; padding: 10px 12px; font-size: 18px; font-weight: 800; font-stretch: 115%; }
