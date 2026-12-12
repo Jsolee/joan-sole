@@ -27,11 +27,11 @@ export default function Nav({ home = true }: { home?: boolean }) {
         Joan Solé
       </Link>
       <a href={to("#work")}>Work</a>
-      <a className="opt" href={to("#apps")}>Apps</a>
-      <a className="opt" href={to("#how")}>How I work</a>
       <a className="opt" href={to("#kit")} translate="no">
         jsolee-kit
       </a>
+      <a className="opt" href={to("#apps")}>Apps</a>
+      <a className="opt" href={to("#how")}>How I work</a>
       <a className="talk" href={to("#contact")}>Let’s talk</a>
     </nav>
   );

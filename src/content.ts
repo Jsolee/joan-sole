@@ -315,8 +315,8 @@ export const projects: Project[] = [
 export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p])) as Record<string, Project>;
 
 export const lineup: { tier: "t1" | "t2" | "t3"; slugs: string[] }[] = [
-  { tier: "t1", slugs: ["traingenio", "picgenio", "bitllets", "qusap"] },
-  { tier: "t2", slugs: ["scachs", "batty", "rebost", "fresnel", "lanit", "most"] },
+  { tier: "t1", slugs: ["bitllets", "scachs", "traingenio", "picgenio"] },
+  { tier: "t2", slugs: ["qusap", "lanit", "most", "fresnel", "batty", "rebost"] },
   { tier: "t3", slugs: ["voice"] },
 ];
 
@@ -324,23 +324,22 @@ export const statements = [
   "Every project here is a pass",
   "By day, AI tools at TheEtailers",
   "By night, the tickets and the door of a club",
-  "For a UPC school, the course 132 students take every week",
   "And apps of my own, on the App Store",
 ];
 
 export const disciplines = [
-  { title: "Interface and motion", body: "Design systems, type and motion. WebGL only when a page needs it.", tools: "React, Next.js, GSAP, three.js, Remotion", bg: "#f4f4f0", fg: "#121212", mute: "#52524c", tilt: -4 },
-  { title: "Backend and data", body: "Postgres first: row-level security, logic in SQL, migrations that ship before the code.", tools: "Node, Postgres, Supabase, Prisma, Stripe", bg: "#0b0d17", fg: "#f1f1ea", mute: "#a9b0c9", tilt: 3 },
-  { title: "Tickets and doors", body: "Sales, promoter links, guest lists and a door app that keeps scanning with no signal.", tools: "Redsys, Wallet passes, signed QR codes, Expo", bg: "#a7ff9c", fg: "#000000", mute: "#1d4a19", tilt: -2 },
-  { title: "Mobile", body: "SwiftUI and Expo, from a chess app with its engine on board to a finance app that logs Apple Pay on its own.", tools: "Swift, SwiftUI, Metal, Expo", bg: "#dcdcd5", fg: "#121212", mute: "#52524c", tilt: 4 },
-  { title: "AI products", body: "Image, video and voice pipelines, with a fallback for when a model fails.", tools: "Gemini, Veo, Kling, ElevenLabs, Ollama", bg: "#dcff4f", fg: "#121212", mute: "#3d4a00", tilt: -3 },
+  { title: "Tickets and doors", body: "Sales, promoter links, guest lists and a door app that keeps scanning with no signal.", tools: "Redsys, Wallet passes, signed QR codes, Expo", seen: "bitllets.cat, La Nit, MOST", media: img("/work/lanit/crowd.webp", 1400, 2100, "A packed night at La Nit"), bg: "#a7ff9c", fg: "#000000", mute: "#1d4a19", tilt: -3 },
+  { title: "Mobile", body: "SwiftUI and Expo, from a chess app with its engine on board to a finance app that logs Apple Pay on its own.", tools: "Swift, SwiftUI, Metal, Expo", seen: "Scachs, Batty, Rebost", media: img("/work/scachs/pano.webp", 1800, 978, "Scachs on the App Store"), bg: "#0c0b16", fg: "#f1f1ea", mute: "#cdb9ff", tilt: 3 },
+  { title: "AI products", body: "Image, video and voice pipelines, with a fallback for when a model fails.", tools: "Gemini, Veo, Kling, ElevenLabs, Ollama", seen: "Traingenio, Picgenio, the voice agent", media: img("/work/picgenio/scene.webp", 1289, 1600, "A lifestyle scene Picgenio made from one product photo"), bg: "#dcff4f", fg: "#121212", mute: "#3d4a00", tilt: -2 },
+  { title: "Interface and motion", body: "Design systems, type and motion. WebGL only when a page needs it.", tools: "React, Next.js, GSAP, three.js, Remotion", seen: "Fresnel, Batty, this site", media: film("/work/batty/film.mp4", "/work/batty/film.webp", 360, 780, "Every song paints the screen"), bg: "#f4f4f0", fg: "#121212", mute: "#52524c", tilt: 4 },
+  { title: "Backend and data", body: "Postgres first: row-level security, logic in SQL, migrations that ship before the code.", tools: "Node, Postgres, Supabase, Prisma, Stripe", seen: "QusAP, bitllets.cat, La Nit", media: img("/work/bitllets/product.webp", 1700, 790, "The bitllets.cat shop, panel and door app"), bg: "#0b0d17", fg: "#f1f1ea", mute: "#a9b0c9", tilt: -3 },
 ];
 
 export const marquee = ["TypeScript", "Next.js", "Postgres", "Supabase", "Swift", "Expo", "three.js", "GSAP", "Stripe", "Redsys", "Remotion", "Rust"];
 
 // In the order they reached the App Store.
 export const shelf = ["scachs", "batty", "bitllets", "traingenio", "rebost"];
-export const films = ["lanit", "bitllets", "qusap", "batty", "fresnel"];
+export const films = ["bitllets", "lanit", "fresnel", "batty", "qusap"];
 
 // The passport: each stamp is a measured figure and where it was measured.
 export type Stamp = { figure: string; label: string; project: string; source: string; shape: "round" | "rect" | "oval" | "scallop"; ink: string };

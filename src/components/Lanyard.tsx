@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { disciplines } from "@/content";
+import Film from "@/components/Film";
+import { disciplines, isFilm } from "@/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,10 +38,26 @@ export default function Lanyard() {
       addEventListener("resize", draw);
       const mm = gsap.matchMedia();
       mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+        // The passes swing against the direction of travel, then settle.
+        const swing = gsap.quickTo(t, "--sw", { duration: 0.9, ease: "power3.out" });
+        let settle: gsap.core.Tween | undefined;
         gsap.to(t, {
           x: () => -(t.scrollWidth - innerWidth),
           ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${t.scrollWidth - innerWidth}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: () => `+=${t.scrollWidth - innerWidth}`,
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+            onUpdate: (st) => {
+              if (document.documentElement.dataset.motion === "off") return;
+              swing(gsap.utils.clamp(-10, 10, st.getVelocity() / 220));
+              settle?.kill();
+              settle = gsap.delayedCall(0.12, () => swing(0));
+            },
+          },
         });
       });
       return () => {
@@ -68,9 +86,21 @@ export default function Lanyard() {
                 className="tag"
                 style={{ ["--tb" as string]: d.bg, ["--tf" as string]: d.fg, ["--tm" as string]: d.mute, ["--r" as string]: `${d.tilt}deg` }}
               >
+                <div className="shot">
+                  {isFilm(d.media) ? <Film f={d.media} /> : <Image src={d.media.src} alt={d.media.alt} width={d.media.w} height={d.media.h} sizes="(max-width: 900px) 80vw, 420px" />}
+                </div>
                 <h3>{d.title}</h3>
                 <p>{d.body}</p>
-                <small>{d.tools}</small>
+                <dl>
+                  <div>
+                    <dt>Seen in</dt>
+                    <dd>{d.seen}</dd>
+                  </div>
+                  <div>
+                    <dt>With</dt>
+                    <dd>{d.tools}</dd>
+                  </div>
+                </dl>
               </article>
             ))}
           </div>

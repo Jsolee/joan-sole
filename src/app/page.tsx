@@ -11,7 +11,6 @@ import Loader from "@/components/Loader";
 import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
 import Pass, { QR } from "@/components/Pass";
-import Qusap from "@/components/Qusap";
 import Passport from "@/components/Passport";
 import WorkRows from "@/components/WorkRows";
 import { about, bySlug, films, lineup, marquee, shelf, site } from "@/content";
@@ -54,7 +53,7 @@ export default function Home() {
 
         <Lanyard />
         <WorkRows />
-        <Qusap />
+        <Kit />
 
         <section id="apps" className="apps light g" aria-labelledby="apps-title">
           <h2 id="apps-title" className="ahead">
@@ -88,7 +87,6 @@ export default function Home() {
 
         <Passport />
         <HowIWork />
-        <Kit />
 
         <section id="contact" className="contact light g" aria-labelledby="contact-title">
           <div>

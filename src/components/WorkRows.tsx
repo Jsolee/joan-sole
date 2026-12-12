@@ -10,8 +10,8 @@ import { bySlug, isFilm, type Project } from "@/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const rowA = ["picgenio", "qusap", "bitllets", "traingenio", "lanit", "most"];
-const rowB = ["scachs", "batty", "rebost", "fresnel", "voice"];
+const rowA = ["bitllets", "scachs", "traingenio", "picgenio", "qusap"];
+const rowB = ["lanit", "most", "fresnel", "batty", "rebost", "voice"];
 
 function Card({ p, copy }: { p: Project; copy?: boolean }) {
   const c = p.cover && !isFilm(p.cover) ? p.cover : p.cover && isFilm(p.cover) ? { src: p.cover.poster, w: p.cover.w, h: p.cover.h, alt: p.cover.alt } : null;

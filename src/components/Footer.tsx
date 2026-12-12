@@ -17,15 +17,15 @@ export default function Footer() {
               <Link href="/#work">Work</Link>
             </li>
             <li>
+              <Link href="/#kit" translate="no">
+                jsolee-kit
+              </Link>
+            </li>
+            <li>
               <Link href="/#apps">Apps</Link>
             </li>
             <li>
               <Link href="/#how">How I work</Link>
-            </li>
-            <li>
-              <Link href="/#kit" translate="no">
-                jsolee-kit
-              </Link>
             </li>
           </ul>
         </div>

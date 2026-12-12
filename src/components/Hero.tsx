@@ -130,7 +130,7 @@ export default function Hero() {
 }
 
 // The phrase that carries each statement gets the accent.
-const marks = ["a pass", "AI tools", "the door", "132 students", "apps of my own"];
+const marks = ["a pass", "AI tools", "the door", "apps of my own"];
 function highlight(s: string) {
   const m = marks.find((k) => s.includes(k));
   if (!m) return s;
