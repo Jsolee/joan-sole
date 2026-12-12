@@ -452,6 +452,13 @@ export const kit = {
   repo: "https://github.com/Jsolee/jsolee-kit",
   install: "npx skills add Jsolee/jsolee-kit --skill jsolee-kit -g -a claude-code",
   body: "Ask an AI for a website and you get the page everyone else got. jsolee-kit is how I get out of it: the skill I load in Claude Code for every interface. It throws away the first idea, bans today’s default look and checks each page before it ships. This one went through it too.",
+  examples: [
+    { name: "Pliego", kind: "Invoicing for freelancers", moment: "Eighteen invoices stack up through the quarter while the VAT return fills itself.", type: "Ibarra Real Nova, cut for a 1780 Quixote", film: film("/work/kit/pliego.mp4", "/work/kit/pliego.webp", 1088, 680, "Pliego: invoices stack up through October, November and December until the quarter is done") },
+    { name: "Bodega Llum", kind: "A natural wine bar", moment: "The glass takes the colour of each of the twelve wines as you scroll the list.", type: "Commissioner, with Llum at weight 240", film: film("/work/kit/bodega-llum.mp4", "/work/kit/bodega-llum.webp", 1088, 680, "Bodega Llum: the glass changes colour with each wine on the list") },
+    { name: "Fibra Gràcia", kind: "A neighbourhood fibre co-op", moment: "A line of light runs down each connected street, then the count rises to 2,140 homes.", type: "Archivo at its narrowest and heaviest", film: film("/work/kit/fibra-gracia.mp4", "/work/kit/fibra-gracia.webp", 1088, 680, "Fibra Gràcia: lines of light run down the streets of Gràcia") },
+    { name: "Forn Mirall", kind: "A bakery’s identity", moment: "Two cuts draw into the mark, and the mark lands on the real awning.", type: "Trochut, a revival of 1940s Barcelona printers’ type", film: film("/work/kit/forn-mirall.mp4", "/work/kit/forn-mirall.webp", 1088, 680, "Forn Mirall: the mark on the awning, then the two cuts drawing into it") },
+    { name: "Clínica Dental Mar", kind: "A dental front desk", moment: "Send Marc in: his name travels to chair 2 and his block slides into the day.", type: "Atkinson Hyperlegible Next, tabular figures", film: film("/work/kit/clinica-mar.mp4", "/work/kit/clinica-mar.webp", 1088, 680, "Clínica Dental Mar: Marc goes from the waiting room into chair 2") },
+  ],
   steps: [
     { title: "Direction", body: "Three directions from something true about the product. The first idea goes in the bin." },
     { title: "References", body: "Two or three real sites per section, and what to take from each." },
