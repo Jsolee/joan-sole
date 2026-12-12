@@ -16,7 +16,7 @@ let seed = 11;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const raw: { mini?: string; src?: string; w: number; h: number }[] = [
   ...["bitllets", "scachs", "traingenio", "picgenio", "lanit", "batty", "fresnel", "most"].map((mini) => ({ mini, w: 180, h: 140 })),
-  { src: "/work/scachs/cover.webp", w: 150, h: 326 },
+  { src: "/work/scachs/store-1.webp", w: 150, h: 326 },
   { src: "/work/batty/now.webp", w: 140, h: 304 },
   { src: "/work/bitllets/app-home.webp", w: 140, h: 304 },
   { src: "/work/picgenio/editorial.webp", w: 170, h: 211 },
@@ -25,7 +25,11 @@ const raw: { mini?: string; src?: string; w: number; h: number }[] = [
   { src: "/work/fresnel/film.webp", w: 150, h: 267 },
   { src: "/work/lanit/film-door.webp", w: 140, h: 249 },
   { src: "/work/qusap/brot.webp", w: 130, h: 130 },
-  { src: "/work/scachs/review.webp", w: 130, h: 283 },
+  { src: "/work/scachs/store-4.webp", w: 130, h: 283 },
+  { mini: "rebost", w: 180, h: 140 },
+  { src: "/work/rebost/store-2.webp", w: 140, h: 304 },
+  { mini: "qusap", w: 180, h: 140 },
+  { src: "/work/qusap/phone.webp", w: 140, h: 303 },
 ];
 const floaters: Floater[] = raw.map((f) => {
   const a = rnd() * Math.PI * 2;

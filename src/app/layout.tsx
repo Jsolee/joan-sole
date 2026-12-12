@@ -10,7 +10,7 @@ const anybody = Anybody({
 });
 
 const description =
-  "Fullstack developer in Barcelona. AI products at TheEtailers, ticketing for clubs at bitllets.cat, and apps of my own on the App Store.";
+  "Fullstack developer in Barcelona. AI products at TheEtailers, ticketing for clubs at bitllets.cat, and five apps on the App Store.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://joan-sole.com"),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description,
     url: "https://joan-sole.com",
     siteName: "Joan Solé",
-    locale: "en",
+    locale: "en_US",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
