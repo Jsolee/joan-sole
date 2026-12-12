@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="foot dark">
       <div className="fcols g">
         <div>
-          <p>Built in Barcelona. Every pass on this page opens the real thing.</p>
+          <p>Built in Barcelona, where every pass on this page opens the real thing</p>
         </div>
         <div>
           <h3>Menu</h3>
@@ -21,6 +21,11 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/#how">How I work</Link>
+            </li>
+            <li>
+              <Link href="/#kit" translate="no">
+                jsolee-kit
+              </Link>
             </li>
           </ul>
         </div>

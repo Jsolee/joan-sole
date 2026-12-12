@@ -1,9 +1,10 @@
 import Image from "next/image";
-import Decks from "@/components/Decks";
+import AppShelf from "@/components/AppShelf";
 import Film from "@/components/Film";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import HowIWork from "@/components/HowIWork";
+import Kit from "@/components/Kit";
 import Lanyard from "@/components/Lanyard";
 import Lineup from "@/components/Lineup";
 import Loader from "@/components/Loader";
@@ -12,15 +13,8 @@ import Nav from "@/components/Nav";
 import Pass, { QR } from "@/components/Pass";
 import Passport from "@/components/Passport";
 import WorkRows from "@/components/WorkRows";
-import { about, bySlug, decks, films, lineup, marquee, site } from "@/content";
+import { about, bySlug, films, lineup, marquee, shelf, site } from "@/content";
 import { qrCells } from "@/lib/qr";
-
-const deckStyle: Record<string, [string, string]> = {
-  scachs: ["#e7b96c", "#7a5a1e"],
-  batty: ["#6E58BE", "#4b3b8f"],
-  bitllets: ["#1fbf4a", "#1d6b2f"],
-  traingenio: ["#5DD62C", "#2f6b14"],
-};
 
 const ticket = (
   <svg viewBox="0 0 38 22" aria-hidden>
@@ -33,18 +27,6 @@ export default function Home() {
   const load = qrCells(site.url);
   const acts = lineup.flatMap((t) => t.slugs.map((s) => ({ slug: s, name: bySlug[s].short ?? bySlug[s].name, kind: bySlug[s].kind, tier: t.tier })));
   const passes = Object.fromEntries(acts.map((a) => [a.slug, <Pass key={a.slug} p={bySlug[a.slug]} />]));
-  const deckData = decks.map((s) => {
-    const p = bySlug[s];
-    return {
-      slug: s,
-      name: p.name,
-      status: p.status ?? "",
-      screens: p.deck ?? [],
-      border: deckStyle[s][0],
-      label: deckStyle[s][1],
-      stores: p.links.filter((l) => /App Store|Google Play/.test(l.label)),
-    };
-  });
 
   return (
     <>
@@ -73,15 +55,12 @@ export default function Home() {
         <WorkRows />
 
         <section id="apps" className="apps light g" aria-labelledby="apps-title">
-          <h2 id="apps-title" className="h2">
-            Apps
+          <h2 id="apps-title" className="ahead">
+            <span className="n">{shelf.length}</span>
+            <span className="t">apps on the App Store in under four weeks</span>
           </h2>
-          <p className="sub">Four apps live on the App Store, and Traingenio on Google Play too. These are their real store screens.</p>
-          <Decks decks={deckData} />
-          <p className="hint">
-            <span className="m">Click a deck to flip through it.</span>
-            <span className="t">Tap a deck to flip through it.</span>
-          </p>
+          <p className="sub">All free, all in Catalan, Spanish and English. Four on my own developer account, one built at TheEtailers. These are their real store screens.</p>
+          <AppShelf apps={shelf.map((s) => bySlug[s])} />
         </section>
 
         <section id="films" className="films dark g" aria-labelledby="films-title">
@@ -107,6 +86,7 @@ export default function Home() {
 
         <Passport />
         <HowIWork />
+        <Kit />
 
         <section id="contact" className="contact light g" aria-labelledby="contact-title">
           <div>

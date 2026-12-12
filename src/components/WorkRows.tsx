@@ -11,7 +11,7 @@ import { bySlug, isFilm, type Project } from "@/content";
 gsap.registerPlugin(ScrollTrigger);
 
 const rowA = ["picgenio", "bitllets", "traingenio", "lanit", "most"];
-const rowB = ["scachs", "batty", "fresnel", "qusap", "voice"];
+const rowB = ["scachs", "batty", "rebost", "fresnel", "qusap", "voice"];
 
 function Card({ p, copy }: { p: Project; copy?: boolean }) {
   const c = p.cover && !isFilm(p.cover) ? p.cover : p.cover && isFilm(p.cover) ? { src: p.cover.poster, w: p.cover.w, h: p.cover.h, alt: p.cover.alt } : null;
