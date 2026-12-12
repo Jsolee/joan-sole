@@ -28,6 +28,8 @@ const raw: { mini?: string; src?: string; w: number; h: number }[] = [
   { src: "/work/scachs/store-4.webp", w: 130, h: 283 },
   { mini: "rebost", w: 180, h: 140 },
   { src: "/work/rebost/store-2.webp", w: 140, h: 304 },
+  { mini: "qusap", w: 180, h: 140 },
+  { src: "/work/qusap/phone.webp", w: 140, h: 303 },
 ];
 const floaters: Floater[] = raw.map((f) => {
   const a = rnd() * Math.PI * 2;
@@ -128,7 +130,7 @@ export default function Hero() {
 }
 
 // The phrase that carries each statement gets the accent.
-const marks = ["a pass", "AI tools", "the door", "apps of my own"];
+const marks = ["a pass", "AI tools", "the door", "132 students", "apps of my own"];
 function highlight(s: string) {
   const m = marks.find((k) => s.includes(k));
   if (!m) return s;

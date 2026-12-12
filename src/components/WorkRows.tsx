@@ -10,18 +10,17 @@ import { bySlug, isFilm, type Project } from "@/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const rowA = ["picgenio", "bitllets", "traingenio", "lanit", "most"];
-const rowB = ["scachs", "batty", "rebost", "fresnel", "qusap", "voice"];
+const rowA = ["picgenio", "qusap", "bitllets", "traingenio", "lanit", "most"];
+const rowB = ["scachs", "batty", "rebost", "fresnel", "voice"];
 
 function Card({ p, copy }: { p: Project; copy?: boolean }) {
   const c = p.cover && !isFilm(p.cover) ? p.cover : p.cover && isFilm(p.cover) ? { src: p.cover.poster, w: p.cover.w, h: p.cover.h, alt: p.cover.alt } : null;
-  const typeOnly = !c || p.slug === "qusap";
+  const typeOnly = !c;
   return (
     <Link className="wk" href={`/work/${p.slug}`} tabIndex={copy ? -1 : undefined} aria-hidden={copy || undefined}>
       <div className="im">
         {typeOnly ? (
           <div className="type" style={{ ["--pb" as string]: p.colors.bg, ["--pf" as string]: p.colors.fg }}>
-            {p.slug === "qusap" && <Image src="/work/qusap/brot.webp" alt="" width={600} height={600} sizes="180px" />}
             <span translate="no">{p.short ?? p.name}</span>
           </div>
         ) : (

@@ -288,7 +288,7 @@ export const projects: Project[] = [
     group: "client",
     kind: "Learning platform for a UPC school",
     year: "2026",
-    line: "Instant grading that replaced a legacy Access system. 132 students use it every week.",
+    line: "Instant grading for a whole university course, where every student gets their own numbers. It replaced a legacy Access system, and 132 students use it every week.",
     role: "Sole developer.",
     roleShort: "Sole developer",
     stack: ["Next.js 16", "Supabase", "Postgres RLS", "Stripe", "next-intl"],
@@ -296,10 +296,18 @@ export const projects: Project[] = [
     qr: "https://qusap.com",
     colors: { bg: "#2f9e62", fg: "#04170c" },
     strip: img("/work/qusap/site.webp", 1440, 900, "QusAP"),
-    cover: img("/work/qusap/site.webp", 1440, 900, "The QusAP home page with Brot"),
-    gallery: [img("/work/qusap/course.webp", 1440, 900, "How a course is organised"), img("/work/qusap/brot.webp", 600, 600, "Brot, the QusAP mascot"), img("/work/qusap/phone.webp", 390, 844, "QusAP on a phone")],
+    cover: img("/work/qusap/site.webp", 1440, 900, "The QusAP home page: the syllabus isn’t learned by looking at it"),
+    gallery: [
+      img("/work/qusap/demo.webp", 1440, 900, "The same question, never repeated: every attempt draws new values"),
+      img("/work/qusap/tools.webp", 1440, 900, "A real class, minute by minute: what the student sees and what the teacher sees"),
+      film("/work/qusap/film.mp4", "/work/qusap/film.webp", 360, 640, "Every student, different numbers"),
+      img("/work/qusap/course.webp", 1440, 900, "How a course is organised"),
+      img("/work/qusap/phone.webp", 390, 844, "QusAP on a phone"),
+      img("/work/qusap/brot.webp", 600, 600, "Brot, the QusAP mascot"),
+    ],
+    film: { ...film("/work/qusap/film.mp4", "/work/qusap/film.webp", 360, 640, "Every student gets different numbers, and copying stops working"), title: "Different numbers for everyone" },
     problem: "A UPC school graded its exercises with a legacy Access system.",
-    did: "Courses, live classes with instant grading, Stripe billing and three languages. Row-level security on all 35 tables, and the grading engine runs inside Postgres.",
+    did: "Courses, live classes with instant grading, parametrised questions that give each student their own values, Stripe billing and three languages. Row-level security on all 35 tables, the grading engine runs inside Postgres, and the teacher’s live console is pushed by the database. 472 commits since July, with 54 SQL smoke tests and the client’s grading spec checked case by case.",
     result: "132 students use it every week. A live class froze at 282 requests a second; one query per heartbeat fixed it, and an 80-student simulation ran with 0 errors on 4% of one core. The course page went from 3.5 MB to 0.41 MB.",
   },
 ];
@@ -307,15 +315,16 @@ export const projects: Project[] = [
 export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p])) as Record<string, Project>;
 
 export const lineup: { tier: "t1" | "t2" | "t3"; slugs: string[] }[] = [
-  { tier: "t1", slugs: ["traingenio", "picgenio", "bitllets"] },
+  { tier: "t1", slugs: ["traingenio", "picgenio", "bitllets", "qusap"] },
   { tier: "t2", slugs: ["scachs", "batty", "rebost", "fresnel", "lanit", "most"] },
-  { tier: "t3", slugs: ["voice", "qusap"] },
+  { tier: "t3", slugs: ["voice"] },
 ];
 
 export const statements = [
   "Every project here is a pass",
   "By day, AI tools at TheEtailers",
   "By night, the tickets and the door of a club",
+  "For a UPC school, the course 132 students take every week",
   "And apps of my own, on the App Store",
 ];
 
@@ -331,7 +340,7 @@ export const marquee = ["TypeScript", "Next.js", "Postgres", "Supabase", "Swift"
 
 // In the order they reached the App Store.
 export const shelf = ["scachs", "batty", "bitllets", "traingenio", "rebost"];
-export const films = ["lanit", "bitllets", "batty", "fresnel"];
+export const films = ["lanit", "bitllets", "qusap", "batty", "fresnel"];
 
 // The passport: each stamp is a measured figure and where it was measured.
 export type Stamp = { figure: string; label: string; project: string; source: string; shape: "round" | "rect" | "oval" | "scallop"; ink: string };
