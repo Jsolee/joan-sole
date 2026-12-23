@@ -19,7 +19,6 @@ export type Project = {
   slug: string;
   name: string;
   short?: string;
-  group: "work" | "own" | "client";
   kind: string;
   year: string;
   line: string;
@@ -28,15 +27,11 @@ export type Project = {
   stack: string[];
   status?: string;
   links: Link[];
-  qr?: string;
   colors: { bg: string; fg: string };
   icon?: string;
-  strip?: Img;
-  cover: Img | Film | null;
   gallery: (Img | Film)[];
-  deck?: Img[];
   film?: Film & { title: string };
-  store?: { id: string; category: string; since: string; devices: string; pitch: string; by?: string };
+  store?: { since: string; devices: string };
   problem: string;
   did: string;
   result: string;
@@ -52,7 +47,6 @@ export const projects: Project[] = [
   {
     slug: "traingenio",
     name: "Traingenio",
-    group: "work",
     kind: "AI training platform at TheEtailers",
     year: "2026",
     line: "Upload a company manual and get a course back: avatar and motion videos, quizzes, an exam and a learner app.",
@@ -61,14 +55,10 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "Prisma", "Supabase", "Remotion", "Gemini", "Expo"],
     status: "App Store and Google Play",
     links: [{ label: "traingenio.ai", href: "https://traingenio.ai" }, appStore("6838721449"), { label: "Google Play", href: "https://play.google.com/store/apps/details?id=ai.traingenio.app" }],
-    qr: "https://traingenio.ai",
     colors: { bg: "#5DD62C", fg: "#091504" },
     icon: "/work/traingenio/icon.webp",
-    strip: img("/work/traingenio/store.webp", 1024, 500, "Traingenio on the stores"),
-    cover: film("/work/traingenio/motion.mp4", "/work/traingenio/motion-poster.webp", 640, 360, "A motion video Traingenio made from a company document"),
     gallery: [img("/work/traingenio/app.webp", 600, 1304, "The Traingenio learner app"), img("/work/traingenio/store.webp", 1024, 500, "Traingenio on the App Store and Google Play")],
-    deck: [img("/work/traingenio/store-1.webp", 600, 1304, "Your training, in your pocket"), img("/work/traingenio/store-2.webp", 600, 1304, "Video, podcast or quiz"), img("/work/traingenio/store-3.webp", 600, 1304, "Listen offline"), img("/work/traingenio/store-4.webp", 600, 1304, "Ask what you can’t remember")],
-    store: { id: "6838721449", category: "Education", since: "Dec 2026", devices: "iPhone and Android", by: "TheEtailers", pitch: "The trainings a company assigns, with video and podcasts that play offline, quizzes and a knowledge centre that answers from them." },
+    store: { since: "Dec 2026", devices: "iPhone and Android" },
     problem: "Companies have manuals, catalogues and slide decks nobody reads, and making video training by hand is slow and expensive.",
     did: "On a team of two I built the learner side: the learner area, daily quizzes and exams, and the Expo app now on both stores. I also built the motion-video composition in Remotion, then an HTML video engine whose schema refuses network calls, timers and randomness so every render comes out the same, and an MCP server so a customer’s own agent can record tutorials.",
     result: "A company uploads a document and gets a course back with video, quizzes and an exam. 22 seconds of 1080p render in about 20 seconds.",
@@ -76,7 +66,6 @@ export const projects: Project[] = [
   {
     slug: "picgenio",
     name: "Picgenio",
-    group: "work",
     kind: "AI product photography at TheEtailers",
     year: "2026",
     line: "One product photo in, a campaign out: editorial shots, lifestyle scenes and video.",
@@ -84,10 +73,7 @@ export const projects: Project[] = [
     roleShort: "Team product",
     stack: ["Next.js", "Prisma", "Gemini", "Kling", "Veo 3", "Stripe"],
     links: [{ label: "picgenio.ai", href: "https://picgenio.ai" }],
-    qr: "https://picgenio.ai",
     colors: { bg: "#FF5636", fg: "#0E0E0E" },
-    strip: img("/work/picgenio/scene.webp", 1289, 1600, "A lifestyle scene made by Picgenio"),
-    cover: img("/work/picgenio/scene.webp", 1289, 1600, "A lifestyle scene Picgenio made from one product photo"),
     gallery: [
       img("/work/picgenio/original.webp", 1000, 1000, "The product photo a shop uploads"),
       img("/work/picgenio/editorial.webp", 1200, 1490, "An editorial shot made from it"),
@@ -101,7 +87,6 @@ export const projects: Project[] = [
     slug: "voice",
     name: "Council voice agent",
     short: "Voice agent",
-    group: "work",
     kind: "Phone agent at TheEtailers",
     year: "2026",
     line: "Residents of Santa Coloma de Gramenet call and book, change or cancel a bulky-waste pickup by voice, in Catalan or Spanish.",
@@ -111,7 +96,6 @@ export const projects: Project[] = [
     status: "In testing",
     links: [],
     colors: { bg: "#1a1a1a", fg: "#f2f2f2" },
-    cover: null,
     gallery: [],
     problem: "Residents had to call during office hours to book a bulky-waste pickup, and the booking system had no voice channel.",
     did: "I built the phone agent and the broker between it and the council’s booking system, alone. Seven webhooks, a street dictionary that turns the Spanish names people say into the Catalan names the council uses, the council’s limits checked before anything is booked, and retries for the booking system’s temporary failures. The booking system stores dates as local midnight in UTC, so every date goes through Europe/Madrid.",
@@ -120,7 +104,6 @@ export const projects: Project[] = [
   {
     slug: "bitllets",
     name: "bitllets.cat",
-    group: "own",
     kind: "Ticketing company, co-founder",
     year: "2026",
     line: "Tickets and door control for clubs, venues and wineries, sold under each client’s brand and paid into each client’s own bank.",
@@ -129,19 +112,15 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "Expo", "Supabase", "Redsys", "three.js"],
     status: "Live and on the App Store",
     links: [{ label: "bitllets.cat", href: "https://bitllets.cat" }, appStore("6831376037")],
-    qr: "https://bitllets.cat",
     colors: { bg: "#a7ff9c", fg: "#000000" },
     icon: "/work/bitllets/icon.webp",
-    strip: img("/work/bitllets/product.webp", 1700, 790, "bitllets.cat shop, panel and door app"),
-    cover: img("/work/bitllets/product.webp", 1700, 790, "The bitllets.cat shop on a phone, the panel on a laptop and the door app"),
     gallery: [
       film("/work/bitllets/film-seats.mp4", "/work/bitllets/film-seats.webp", 360, 640, "Picking a seat in a 3D venue"),
       film("/work/bitllets/film-brand.mp4", "/work/bitllets/film-brand.webp", 360, 640, "Sales under the client’s own brand"),
       img("/work/bitllets/app-home.webp", 600, 1304, "The staff app: tonight’s sales"),
       img("/work/bitllets/app-door.webp", 600, 1304, "The staff app at the door"),
     ],
-    deck: [img("/work/bitllets/store-1.webp", 600, 1304, "The whole night on your phone"), img("/work/bitllets/store-2.webp", 600, 1304, "Green means go"), img("/work/bitllets/store-3.webp", 600, 1304, "The door, without paper"), img("/work/bitllets/store-4.webp", 600, 1304, "Buyers see the room in 3D")],
-    store: { id: "6831376037", category: "Business", since: "Dec 2026", devices: "iPhone", pitch: "The staff app for the door: it scans with no signal, checks in guest lists and shows the night’s sales as they happen." },
+    store: { since: "Dec 2026", devices: "iPhone" },
     film: { ...film("/work/bitllets/film-seats.mp4", "/work/bitllets/film-seats.webp", 360, 640, "Picking a seat in 3D"), title: "Seats in 3D" },
     problem: "Clubs, venues and wineries sell through platforms that hold their money and put someone else’s brand on their tickets.",
     did: "A multi-client platform where every row belongs to an organisation. Each client is paid through their own Redsys terminal, sales embed on the client’s site under their own domain, a 3D preview shows the seat before you buy it, and a staff app on the App Store runs the door, with a demo club that deletes itself after 24 hours.",
@@ -150,7 +129,6 @@ export const projects: Project[] = [
   {
     slug: "lanit",
     name: "La Nit",
-    group: "client",
     kind: "Club platform in Vilafranca del Penedès",
     year: "2026",
     line: "Online sales, promoters, guest lists and an offline door app for a 1,000-capacity club, replacing a commercial ticketing platform.",
@@ -158,10 +136,7 @@ export const projects: Project[] = [
     roleShort: "Sole developer",
     stack: ["Next.js 16", "Supabase", "Expo", "Redsys", "Wallet passes"],
     links: [{ label: "lanitvilafranca.cat", href: "https://lanitvilafranca.cat" }],
-    qr: "https://lanitvilafranca.cat",
     colors: { bg: "#e50914", fg: "#ffffff" },
-    strip: img("/work/lanit/pass.webp", 1125, 432, "La Nit wallet pass"),
-    cover: img("/work/lanit/crowd.webp", 1400, 2100, "A packed night at the club"),
     gallery: [film("/work/lanit/film-door.mp4", "/work/lanit/film-door.webp", 360, 640, "Selling, paying and scanning at the door"), img("/work/lanit/pass.webp", 1125, 432, "The wallet pass")],
     film: { ...film("/work/lanit/film-door.mp4", "/work/lanit/film-door.webp", 360, 640, "The door app"), title: "The door app" },
     problem: "A 1,000-capacity club wanted to stop paying a commercial ticketing platform and own its sales, its promoters and its door.",
@@ -171,7 +146,6 @@ export const projects: Project[] = [
   {
     slug: "most",
     name: "MOST",
-    group: "client",
     kind: "Website for a party series",
     year: "2026",
     line: "Its own site, domain and ticket sales, built from the client’s design, with a 3D map of Vilafranca.",
@@ -179,10 +153,7 @@ export const projects: Project[] = [
     roleShort: "Developer",
     stack: ["Next.js 16", "MapLibre", "Redsys"],
     links: [{ label: "mostvilafranca.cat", href: "https://mostvilafranca.cat" }],
-    qr: "https://mostvilafranca.cat",
     colors: { bg: "#C12147", fg: "#ffffff" },
-    strip: img("/work/most/site.webp", 1440, 900, "The MOST site"),
-    cover: img("/work/most/site.webp", 1440, 900, "The MOST home page"),
     gallery: [img("/work/most/events.webp", 1440, 900, "MOST event pages and tickets"), img("/work/most/phone.webp", 390, 844, "MOST on a phone"), img("/work/most/mascot.webp", 600, 491, "The MOST mascot")],
     problem: "A party series wanted a site, a domain and ticket sales of its own.",
     did: "Built from the client’s design: the home, event pages with their posters, ticket sales with Redsys and a 3D map of Vilafranca in MapLibre with OpenFreeMap tiles.",
@@ -191,7 +162,6 @@ export const projects: Project[] = [
   {
     slug: "scachs",
     name: "Scachs",
-    group: "own",
     kind: "Chess app for iPhone",
     year: "2026",
     line: "Chess for people who love it but rarely play: twelve guardians cut from minerals, puzzles from real games and reviews of your own games, on the phone.",
@@ -200,14 +170,10 @@ export const projects: Project[] = [
     stack: ["Swift", "SwiftUI", "Metal", "Stockfish 19", "Blender"],
     status: "On the App Store",
     links: [appStore("6829113197"), { label: "Source on GitHub", href: "https://github.com/Jsolee/chess-puzzle-app" }],
-    qr: "https://apps.apple.com/app/id6829113197",
     colors: { bg: "#0c0b16", fg: "#cdb9ff" },
     icon: "/work/scachs/icon.webp",
-    strip: img("/work/scachs/strip.webp", 1400, 539, "Scachs: a glass knight and the guardians"),
-    cover: img("/work/scachs/pano.webp", 1800, 978, "Scachs on the App Store: learn from your own games, challenge the guardians, race the clock"),
     gallery: [img("/work/scachs/store-1.webp", 600, 1304, "Learn from your own games"), img("/work/scachs/store-2.webp", 600, 1304, "Challenge the guardians"), img("/work/scachs/store-3.webp", 600, 1304, "Your games, reviewed"), img("/work/scachs/store-4.webp", 600, 1304, "Every move, explained")],
-    deck: [img("/work/scachs/store-1.webp", 600, 1304, "Learn from your own games"), img("/work/scachs/store-2.webp", 600, 1304, "Challenge the guardians"), img("/work/scachs/store-3.webp", 600, 1304, "Your games, reviewed"), img("/work/scachs/store-4.webp", 600, 1304, "Every move, explained")],
-    store: { id: "6829113197", category: "Games", since: "Nov 2026", devices: "iPhone", pitch: "Twelve guardians to beat, puzzles against the clock and Stockfish reviews of your own games, with no ads and no account." },
+    store: { since: "Nov 2026", devices: "iPhone" },
     problem: "Most chess apps are built for people who play every day. I wanted one for people who love the game and rarely play.",
     did: "The design, glass-gem pieces rendered in Blender that catch the light as you tilt the phone, Stockfish 19 compiled into the app so reviews work offline, move labels calibrated on 1,016,588 Lichess games across ten rating bands, and a pipeline that packs 100,741 puzzles into 4.8 MB.",
     result: "On the App Store since November 2026 and on version 1.5 a month later, in Catalan, Spanish and English, with no accounts and no data collected. The source is public.",
@@ -215,7 +181,6 @@ export const projects: Project[] = [
   {
     slug: "batty",
     name: "Batty",
-    group: "own",
     kind: "Music player for iPhone",
     year: "2026",
     line: "Each album cover colours the whole screen, and a DJ that runs on the device talks between songs.",
@@ -224,14 +189,10 @@ export const projects: Project[] = [
     stack: ["Swift 6", "SwiftUI", "SwiftData", "Foundation Models"],
     status: "On the App Store",
     links: [appStore("6835457738")],
-    qr: "https://apps.apple.com/app/id6835457738",
     colors: { bg: "#B5F23D", fg: "#1F1A33" },
     icon: "/work/batty/icon.webp",
-    strip: img("/work/batty/overview.webp", 2000, 859, "Batty screens"),
-    cover: img("/work/batty/overview.webp", 2000, 859, "Batty: every song paints the screen"),
     gallery: [film("/work/batty/film.mp4", "/work/batty/film.webp", 360, 780, "Every song paints the screen"), img("/work/batty/now.webp", 600, 1304, "Now playing"), img("/work/batty/dj.webp", 600, 1304, "Batty DJ")],
-    deck: [img("/work/batty/store-1.webp", 600, 1304, "Every song paints the screen"), img("/work/batty/store-2.webp", 600, 1304, "Batty DJ talks between your songs"), img("/work/batty/store-3.webp", 600, 1304, "Mixes made from what you play"), img("/work/batty/store-4.webp", 600, 1304, "Your week, month and year, wrapped")],
-    store: { id: "6835457738", category: "Music", since: "Nov 2026", devices: "iPhone, iPad and Mac", pitch: "The album art sets the colours, and a pixel-art bat DJs between your songs, with CarPlay, lyrics and your own iCloud." },
+    store: { since: "Nov 2026", devices: "iPhone, iPad and Mac" },
     film: { ...film("/work/batty/film.mp4", "/work/batty/film.webp", 360, 780, "Every song paints the screen"), title: "Every song paints the screen" },
     problem: "Music players look the same whatever you play, and a DJ that talks usually needs a server.",
     did: "Two playback engines behind one player, a hidden web view for YouTube and AVPlayer for local files, sharing the queue, the lock screen and CarPlay. The DJ’s lines come from Apple’s on-device model with a four-second limit and a neural voice, and songs are ordered by tempo and key. 53 pull requests between the two of us, on a Gitflow I set up.",
@@ -240,7 +201,6 @@ export const projects: Project[] = [
   {
     slug: "rebost",
     name: "Rebost",
-    group: "own",
     kind: "Finance app for iPhone",
     year: "2026",
     line: "Spending and income logged almost on their own: Apple Pay payments arrive by themselves, and every figure stays on the iPhone.",
@@ -249,14 +209,10 @@ export const projects: Project[] = [
     stack: ["Swift 6", "SwiftUI", "SwiftData", "App Intents", "Foundation Models"],
     status: "On the App Store",
     links: [appStore("6827483189")],
-    qr: "https://apps.apple.com/app/id6827483189",
     colors: { bg: "#243c54", fg: "#ecc96f" },
     icon: "/work/rebost/icon.webp",
-    strip: img("/work/rebost/strip.webp", 1400, 539, "Rebost: a purchase logged with two taps"),
-    cover: img("/work/rebost/pano.webp", 1800, 978, "Rebost on the App Store: two taps to log, Apple Pay logs itself, the month in one wave"),
     gallery: [img("/work/rebost/store-1.webp", 600, 1304, "Two taps, logged"), img("/work/rebost/store-2.webp", 600, 1304, "Apple Pay logs itself"), img("/work/rebost/store-3.webp", 600, 1304, "Your month, in one wave"), img("/work/rebost/store-4.webp", 600, 1304, "Your data stays on your iPhone")],
-    deck: [img("/work/rebost/store-1.webp", 600, 1304, "Two taps, logged"), img("/work/rebost/store-2.webp", 600, 1304, "Apple Pay logs itself"), img("/work/rebost/store-3.webp", 600, 1304, "Your month, in one wave"), img("/work/rebost/store-4.webp", 600, 1304, "Your data stays on your iPhone")],
-    store: { id: "6827483189", category: "Finance", since: "Dec 2026", devices: "iPhone", pitch: "Logs your spending almost without you noticing: Apple Pay payments come in on their own, and nothing leaves the phone." },
+    store: { since: "Dec 2026", devices: "iPhone" },
     problem: "In Spain, Apple doesn’t let other apps read Wallet payments, and every bank only shows its own accounts.",
     did: "A native app that gathers every source in one list. A Shortcuts automation hands each Apple Pay payment to the app with the shop and the category, a double tap on the back of the iPhone logs cash or Bizum in seconds, recurring charges log themselves and bank statements import without duplicates. Apple Intelligence sorts what’s left, on the device.",
     result: "On the App Store since December 2026, in Catalan, Spanish and English. No accounts and no servers, 262 tests, and 15 decisions on record.",
@@ -264,7 +220,6 @@ export const projects: Project[] = [
   {
     slug: "fresnel",
     name: "Fresnel",
-    group: "own",
     kind: "Mac app for product films",
     year: "2026",
     line: "3D device mockups and product films of live apps, lit like product photography and directed from a chat.",
@@ -272,10 +227,7 @@ export const projects: Project[] = [
     roleShort: "Solo",
     stack: ["Rust", "wgpu", "MCP"],
     links: [{ label: "Fresnel site", href: "https://fresnel.jsolee.workers.dev" }],
-    qr: "https://fresnel.jsolee.workers.dev",
     colors: { bg: "#17140f", fg: "#e3b47a" },
-    strip: img("/work/fresnel/editor.webp", 1600, 911, "The Fresnel editor"),
-    cover: img("/work/fresnel/editor.webp", 1600, 911, "The Fresnel editor"),
     gallery: [film("/work/fresnel/film.mp4", "/work/fresnel/film.webp", 360, 640, "A Fresnel product film"), img("/work/fresnel/arch.webp", 1200, 1200, "A Fresnel set"), img("/work/fresnel/cyc.webp", 1200, 1200, "Another Fresnel set")],
     film: { ...film("/work/fresnel/film.mp4", "/work/fresnel/film.webp", 360, 640, "A product film made with Fresnel"), title: "Product films" },
     problem: "Product films of an app usually mean a screen recording dropped into a template.",
@@ -285,7 +237,6 @@ export const projects: Project[] = [
   {
     slug: "qusap",
     name: "QusAP",
-    group: "client",
     kind: "Learning platform for a UPC school",
     year: "2026",
     line: "Instant grading for a whole university course, where every student gets their own numbers. It replaced a legacy Access system, and 132 students use it every week.",
@@ -293,10 +244,7 @@ export const projects: Project[] = [
     roleShort: "Sole developer",
     stack: ["Next.js 16", "Supabase", "Postgres RLS", "Stripe", "next-intl"],
     links: [{ label: "qusap.com", href: "https://qusap.com" }],
-    qr: "https://qusap.com",
     colors: { bg: "#2f9e62", fg: "#04170c" },
-    strip: img("/work/qusap/site.webp", 1440, 900, "QusAP"),
-    cover: img("/work/qusap/site.webp", 1440, 900, "The QusAP home page: the syllabus isn’t learned by looking at it"),
     gallery: [
       img("/work/qusap/demo.webp", 1440, 900, "The same question, never repeated: every attempt draws new values"),
       img("/work/qusap/tools.webp", 1440, 900, "A real class, minute by minute: what the student sees and what the teacher sees"),
@@ -314,74 +262,12 @@ export const projects: Project[] = [
 
 export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p])) as Record<string, Project>;
 
-export const lineup: { tier: "t1" | "t2" | "t3"; slugs: string[] }[] = [
-  { tier: "t1", slugs: ["bitllets", "scachs", "traingenio", "picgenio"] },
-  { tier: "t2", slugs: ["qusap", "lanit", "most", "fresnel", "batty", "rebost"] },
-  { tier: "t3", slugs: ["voice"] },
-];
-
-export const statements = [
-  "Every project here is a pass",
-  "By day, AI tools at TheEtailers",
-  "By night, the tickets and the door of a club",
-  "And apps of my own, on the App Store",
-];
-
 export const disciplines = [
-  { title: "Tickets and doors", body: "Sales, promoter links, guest lists and a door app that keeps scanning with no signal.", tools: "Redsys, Wallet passes, signed QR codes, Expo", seen: "bitllets.cat, La Nit, MOST", media: img("/work/lanit/crowd.webp", 1400, 2100, "A packed night at La Nit"), bg: "#a7ff9c", fg: "#000000", mute: "#1d4a19", tilt: -3 },
-  { title: "Mobile", body: "SwiftUI and Expo, from a chess app with its engine on board to a finance app that logs Apple Pay on its own.", tools: "Swift, SwiftUI, Metal, Expo", seen: "Scachs, Batty, Rebost", media: img("/work/scachs/pano.webp", 1800, 978, "Scachs on the App Store"), bg: "#0c0b16", fg: "#f1f1ea", mute: "#cdb9ff", tilt: 3 },
-  { title: "AI products", body: "Image, video and voice pipelines, with a fallback for when a model fails.", tools: "Gemini, Veo, Kling, ElevenLabs, Ollama", seen: "Traingenio, Picgenio, the voice agent", media: img("/work/picgenio/scene.webp", 1289, 1600, "A lifestyle scene Picgenio made from one product photo"), bg: "#dcff4f", fg: "#121212", mute: "#3d4a00", tilt: -2 },
-  { title: "Interface and motion", body: "Design systems, type and motion. WebGL only when a page needs it.", tools: "React, Next.js, GSAP, three.js, Remotion", seen: "Fresnel, Batty, this site", media: film("/work/batty/film.mp4", "/work/batty/film.webp", 360, 780, "Every song paints the screen"), bg: "#f4f4f0", fg: "#121212", mute: "#52524c", tilt: 4 },
-  { title: "Backend and data", body: "Postgres first: row-level security, logic in SQL, migrations that ship before the code.", tools: "Node, Postgres, Supabase, Prisma, Stripe", seen: "QusAP, bitllets.cat, La Nit", media: img("/work/bitllets/product.webp", 1700, 790, "The bitllets.cat shop, panel and door app"), bg: "#0b0d17", fg: "#f1f1ea", mute: "#a9b0c9", tilt: -3 },
-];
-
-export const marquee = ["TypeScript", "Next.js", "Postgres", "Supabase", "Swift", "Expo", "three.js", "GSAP", "Stripe", "Redsys", "Remotion", "Rust"];
-
-// In the order they reached the App Store.
-export const shelf = ["scachs", "batty", "bitllets", "traingenio", "rebost"];
-export const films = ["bitllets", "lanit", "fresnel", "batty", "qusap"];
-
-// The passport: each stamp is a measured figure and where it was measured.
-export type Stamp = { figure: string; label: string; project: string; source: string; shape: "round" | "rect" | "oval" | "scallop"; ink: string };
-export const passport: { page: string; note: string; stamps: Stamp[] }[] = [
-  {
-    page: "Shipped",
-    note: "Live, in production or on a store.",
-    stamps: [
-      { figure: "5", label: "apps on the App Store in under four weeks", project: "Scachs, Batty, bitllets.cat, Traingenio, Rebost", source: "App Store listings", shape: "round", ink: "#2340c0" },
-      { figure: "1 day", label: "from empty repo to a club’s first version", project: "La Nit", source: "66 commits, 19 migrations, 605 tests", shape: "rect", ink: "#c8102e" },
-      { figure: "132", label: "students every week", project: "QusAP", source: "Production, since September 2026", shape: "scallop", ink: "#1a7f46" },
-    ],
-  },
-  {
-    page: "Tested",
-    note: "Tests that run against a real database.",
-    stamps: [
-      { figure: "1,554", label: "tests on the walls between clients", project: "bitllets.cat", source: "Every role, table and function", shape: "oval", ink: "#2340c0" },
-      { figure: "5 of 5", label: "tickets when 20 buyers race for 5 places", project: "La Nit", source: "Concurrency test on Postgres", shape: "round", ink: "#c8102e" },
-      { figure: "35/35", label: "tables behind row-level security", project: "QusAP", source: "Database policies", shape: "rect", ink: "#1a7f46" },
-      { figure: "729", label: "cover colours tested for contrast", project: "Batty", source: "Unit test, 4.5:1 or 7:1", shape: "scallop", ink: "#6e58be" },
-    ],
-  },
-  {
-    page: "Fast",
-    note: "Measured, not estimated.",
-    stamps: [
-      { figure: "0.34 ms", label: "per scan at the door, p95", project: "La Nit", source: "Server timing over 200 scans", shape: "rect", ink: "#c8102e" },
-      { figure: "282 → 0", label: "a polling loop at 282 req/s, then 0 errors", project: "QusAP", source: "80-student load test, 4% of a core", shape: "round", ink: "#1a7f46" },
-      { figure: "3.5 → 0.41 MB", label: "course page weight", project: "QusAP", source: "Measured before and after", shape: "oval", ink: "#2340c0" },
-      { figure: "0.2 s", label: "per rendered frame", project: "Fresnel", source: "On an M4", shape: "scallop", ink: "#8a6a2a" },
-    ],
-  },
-  {
-    page: "Data",
-    note: "The numbers behind the features.",
-    stamps: [
-      { figure: "1,016,588", label: "Lichess games read to calibrate move labels", project: "Scachs", source: "80% fit, 20% held out", shape: "oval", ink: "#8a6a2a" },
-      { figure: "100,741", label: "puzzles packed into 4.8 MB", project: "Scachs", source: "Reproducible pipeline", shape: "rect", ink: "#2340c0" },
-      { figure: "7", label: "video models before the fallback", project: "Picgenio", source: "Kling cascade, then Veo", shape: "round", ink: "#d8431f" },
-    ],
-  },
+  { title: "Tickets and doors", body: "Sales, promoter links, guest lists and a door app that keeps scanning with no signal.", tools: "Redsys, Wallet passes, signed QR codes, Expo", seen: "bitllets.cat, La Nit, MOST", media: img("/work/lanit/crowd.webp", 1400, 2100, "A packed night at La Nit") },
+  { title: "Mobile", body: "SwiftUI and Expo, from a chess app with its engine on board to a finance app that logs Apple Pay on its own.", tools: "Swift, SwiftUI, Metal, Expo", seen: "Scachs, Batty, Rebost", media: img("/work/scachs/store-2.webp", 600, 1304, "Scachs: challenge the guardians") },
+  { title: "AI products", body: "Image, video and voice pipelines, with a fallback for when a model fails.", tools: "Gemini, Veo, Kling, ElevenLabs, Ollama", seen: "Traingenio, Picgenio, the voice agent", media: img("/work/picgenio/editorial.webp", 1200, 1490, "An editorial shot Picgenio made from one product photo") },
+  { title: "Interface and motion", body: "Design systems, type and motion. WebGL only when a page needs it.", tools: "React, Next.js, GSAP, three.js, Remotion", seen: "Fresnel, Batty, this site", media: film("/work/batty/film.mp4", "/work/batty/film.webp", 360, 780, "Every song paints the screen") },
+  { title: "Backend and data", body: "Postgres first: row-level security, logic in SQL, migrations that ship before the code.", tools: "Node, Postgres, Supabase, Prisma, Stripe", seen: "QusAP, bitllets.cat, La Nit", media: img("/phone/screens/bitllets-1.webp", 640, 1391, "bitllets.cat: a night’s entries and sales, live") },
 ];
 
 // How I work: the life of one change, with the real artifact at each step.
@@ -444,10 +330,7 @@ export const experience = [
   { years: "2021 – now", org: "FIB · UPC", role: "B.Sc. Computer Engineering", note: "Universitat Politècnica de Catalunya, in progress." },
 ];
 
-export const about =
-  "I like owning a thing end to end: the schema, the API, the interface and the last easing curve. Most of my work runs on Next.js and Postgres, the apps on Swift. Every project writes its decisions down, so the next one starts smarter.";
-
-// jsolee-kit: figures from its README and references, December 2026.
+// jsolee-kit: method and figures from its README, 23 December 2026.
 export const kit = {
   repo: "https://github.com/Jsolee/jsolee-kit",
   install: "npx skills add Jsolee/jsolee-kit --skill jsolee-kit -g -a claude-code",
@@ -460,17 +343,13 @@ export const kit = {
     { name: "Clínica Dental Mar", kind: "A dental front desk", moment: "Send Marc in: his name travels to chair 2 and his block slides into the day.", type: "Atkinson Hyperlegible Next, tabular figures", film: film("/work/kit/clinica-mar.mp4", "/work/kit/clinica-mar.webp", 1088, 680, "Clínica Dental Mar: Marc goes from the waiting room into chair 2") },
   ],
   steps: [
-    { title: "Direction", body: "Three directions from something true about the product. The first idea goes in the bin." },
-    { title: "References", body: "Two or three real sites per section, and what to take from each." },
-    { title: "Build", body: "With the stack skills: Next.js, GSAP, SwiftUI, Prisma." },
-    { title: "One moment", body: "A single signature motion, not everything moving." },
-    { title: "Polish", body: "Easing, hit areas, type and the finish checklist." },
-    { title: "Audit", body: "20 slop signals, accessibility and a jury score." },
+    { title: "Decide", body: "One picture from the subject’s own world, the material to make it with, one colour and one typeface. Before any code." },
+    { title: "Build it rich", body: "The main picture first, judged alone at full size. Then the page around it, in the same language." },
+    { title: "Look and fix, twice", body: "Every screen, desktop and phone. Name the three weakest things as an art director would, fix them, look again." },
   ],
   figures: [
-    { figure: "59", label: "skills it points to, each linked to its source" },
-    { figure: "58", label: "reference sites, sorted by section" },
-    { figure: "20", label: "slop signals checked on every page" },
-    { figure: "MIT", label: "open source, fork it and make the rules yours" },
+    { figure: "59", label: "skills it points to" },
+    { figure: "69", label: "reference sites, by section" },
+    { figure: "MIT", label: "open source, yours to fork" },
   ],
 };
