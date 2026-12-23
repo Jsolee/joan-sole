@@ -1,8 +1,0 @@
-.tab { position: fixed; z-index: 90; right: 0; top: 50%; translate: 0 -50%; display: flex; font: 650 15px/1.2 system-ui, sans-serif; color: #fff; }
-.tab summary { list-style: none; cursor: pointer; writing-mode: vertical-rl; padding: 14px 7px; border-radius: 10px 0 0 10px; background: #111; user-select: none; }
-.tab summary::-webkit-details-marker { display: none; }
-.tab nav { display: grid; min-width: 150px; margin-top: 4px; padding: 6px; border-radius: 12px 0 0 12px; background: #111; }
-.tab a { display: grid; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #fff; text-decoration: none; }
-.tab a:hover { background: #333; } .tab [aria-current] { background: #fff; color: #111; }
-.tab :focus-visible { outline: 3px solid #6ab0ff; outline-offset: -3px; }
-.tab[open] { display: block; } .tab[open] summary { writing-mode: horizontal-tb; width: max-content; margin-left: auto; padding: 9px 14px; }

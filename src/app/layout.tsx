@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const anybody = Anybody({
-  variable: "--font-anybody",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
+const mona = Mona_Sans({ subsets: ["latin"], variable: "--mona", axes: ["wdth"] });
 
 const description =
   "Fullstack developer in Barcelona. AI products at TheEtailers, ticketing for clubs at bitllets.cat, and five apps on the App Store.";
@@ -24,20 +20,21 @@ export const metadata: Metadata = {
     siteName: "Joan Solé",
     locale: "en_US",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Joan Solé beside a phone with his apps on it" }],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d17",
+  themeColor: "#9ccbff",
 };
 
-// Runs before paint: restores the motion switch and skips the loader on repeat visits.
-const boot = `try{var d=document.documentElement;if(localStorage.getItem("motion")==="off")d.dataset.motion="off";if(sessionStorage.getItem("seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.seen="1"}catch(e){}`;
+// Runs before paint, so the pause switch holds between pages.
+const boot = `try{if(localStorage.getItem("motion")==="off")document.documentElement.dataset.motion="off"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${anybody.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={mona.variable}>
       <body>
         <Script id="boot" strategy="beforeInteractive">
           {boot}
