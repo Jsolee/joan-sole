@@ -1,0 +1,6 @@
+.page { padding: clamp(24px, 4vw, 64px) clamp(16px, 3vw, 48px) 80px; background: #fff; color: #111; font: 450 18px/1.5 system-ui, sans-serif; }
+.page header { max-width: 62ch; } .page h1 { margin: 0; font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -0.02em; font-weight: 750; } .page p { margin: 10px 0 0; max-width: 62ch; }
+.page ol { list-style: none; margin: clamp(28px, 4vw, 56px) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: clamp(36px, 4vw, 60px) clamp(18px, 2.6vw, 40px); }
+.page img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16); transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.page a { color: inherit; text-underline-offset: 4px; } .page li a { display: block; text-decoration: none; } .page li a:hover img { translate: 0 -5px; } .page b { display: block; margin-top: 18px; font-size: 32px; line-height: 1.1; font-weight: 750; }
+.page :focus-visible { outline: 3px solid #1469e8; outline-offset: 4px; border-radius: 14px; }
