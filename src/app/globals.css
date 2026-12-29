@@ -1,21 +1,20 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-  html { background: #9ccbff; color-scheme: light; -webkit-text-size-adjust: 100%; }
-  body { overflow-x: clip; background: #fff; color: #0a1f4d; font: 500 18px/1.5 var(--mona), system-ui, sans-serif; }
-  body, h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+  :root { --bg: #dfe5e2; --ink: #121615; --pad: clamp(20px, 3.4vw, 56px); --out: cubic-bezier(0.22, 1, 0.36, 1); }
+  html { background: var(--bg); color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: clip; color: #121615; font: 450 17px/1.5 var(--mona), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body, h1, h2, h3, p, ol, ul, dl, dd, figure, pre { margin: 0; }
   ol, ul { padding: 0; list-style: none; }
   img, video, svg { display: block; max-width: 100%; }
-  button { font: inherit; }
-  a { color: inherit; }
-  h1, h2, h3 { font-weight: 880; font-stretch: 125%; letter-spacing: -0.02em; line-height: 0.9; text-wrap: balance; }
+  button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  a { color: inherit; text-underline-offset: 0.24em; text-decoration-thickness: 1.5px; }
+  h1, h2, h3 { font-weight: 640; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
-  section[id] { scroll-margin-top: 0; }
+  b, strong { font-weight: 660; }
   a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  ::selection { background: #ffcf3f; color: #3a2500; }
-  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
+  ::selection { background: #1fb65a; color: #04140a; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-.skip { position: fixed; z-index: 99; left: 12px; top: -70px; padding: 12px 18px; border-radius: 12px; background: #0a1f4d; color: #fff; }
+.skip { position: fixed; z-index: 99; left: 12px; top: -80px; padding: 12px 18px; border-radius: 10px; background: #121615; color: #fff; }
 .skip:focus { top: 12px; }
-[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

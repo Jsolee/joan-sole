@@ -1,15 +1,37 @@
-.page { --out: cubic-bezier(0.22, 1, 0.36, 1); }
-.top { position: relative; overflow: clip; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px 4vw; align-items: center; padding: 84px 4vw 28px; background: var(--bg); color: var(--fg); }
-.top nav { position: absolute; inset: 20px 4vw auto; display: flex; justify-content: space-between; } .top nav a { display: grid; align-items: center; min-height: 46px; font-weight: 760; text-decoration: none; } .top nav a:first-child { font-size: 22px; font-weight: 860; font-stretch: 120%; } .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-.what { container-type: inline-size; } .what h1 { font-size: min(calc(100cqw / (max(var(--n), 5.800) * 0.71)), 128px); white-space: nowrap; } .what p { margin-top: 16px; } .what p:nth-of-type(1) { font-weight: 770; } .what p:nth-of-type(2) { max-width: 44ch; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.4; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; } .links a { display: inline-grid; place-items: center; min-height: 50px; padding: 0 22px; border-radius: 15px; background: var(--fg); color: var(--bg); font-weight: 740; text-decoration: none; transition: translate 0.25s var(--out); } .links a:hover { translate: 0 -3px; }
-.hold { color: #fff; } .hold > div { --w: min(calc((100svh - 124px) * 0.462), 400px); }
-.facts { display: grid; gap: 20px; } .facts dt { font-size: 16px; } .facts dd { font-size: 19px; line-height: 1.35; font-weight: 700; }
-.story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 4vw; padding: clamp(56px, 7vw, 120px) 4vw; background: #fff; } .story h2 { margin-bottom: 18px; font-size: clamp(30px, 3vw, 50px); }
-.web { padding: 0 4vw clamp(56px, 7vw, 120px); background: #fff; }
-.gallery { display: flex; flex-wrap: wrap; gap: 16px; padding: clamp(40px, 5vw, 80px) 4vw; background: var(--bg); } .gallery figure { flex: var(--r) 1 calc(var(--r) * 20vw); border-radius: 22px; overflow: hidden; } .gallery img, .gallery video { width: 100%; height: 100%; object-fit: cover; }
-.next { display: flex; align-items: center; gap: 3vw; padding: clamp(44px, 6vw, 100px) 4vw; background: var(--bg); color: var(--fg); text-decoration: none; } .next img { width: clamp(84px, 10vw, 150px); height: auto; border-radius: 22.500%; box-shadow: 0 20px 36px -14px rgba(0, 0, 0, 0.5); transition: scale 0.4s var(--out); } .next:hover img { scale: 1.07; } .next span { font-weight: 700; } .next b { display: block; font-size: min(clamp(40px, 9vw, 150px), calc(64vw / (var(--n) * 0.68))); line-height: 0.95; font-weight: 880; font-stretch: 125%; letter-spacing: -0.02em; }
-@media (max-width: 860px) {
-  .top { grid-template-columns: minmax(0, 1fr); padding: 80px 18px 40px; } .top nav { inset-inline: 18px; } .hold { justify-self: center; } .hold > div { --w: min(74vw, 330px); }
-  .story { grid-template-columns: minmax(0, 1fr); padding-inline: 18px; } .web { padding-inline: 18px; } .gallery { padding-inline: 18px; } .gallery figure { flex-basis: calc(var(--r) * 62vw); } .next { padding-inline: 18px; gap: 18px; }
+.top { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 84px var(--pad) var(--pad); overflow: clip; background: var(--bg); color: var(--ink); }
+.top h1, .top p { position: relative; }
+.top h1 { font-size: min(calc((100vw - 2 * var(--pad)) / (max(var(--n), 7) * 0.66)), 15vh, 176px); line-height: 0.95; white-space: nowrap; }
+.line { max-width: 40ch; font-size: clamp(18px, 1.6vw, 25px); line-height: 1.4; }
+/* bottom right, the corner the calendar never reaches */
+.count { margin-top: auto; align-self: flex-end; text-align: right; } .count b { font-weight: 640; font-stretch: 112%; font-size: 28px; font-variant-numeric: tabular-nums; }
+.top .cover { position: absolute; right: 0; bottom: 0; width: 58vw; height: auto; border-radius: 14px 0 0 0; }
+
+.story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px clamp(24px, 6vw, 110px); padding: clamp(72px, 11vh, 140px) var(--pad); background: #eef1ef; }
+.story dl { display: grid; gap: 24px; align-content: start; }
+.story dd { font-weight: 600; font-size: 19px; line-height: 1.35; }
+.story h2 { font-size: clamp(26px, 2.4vw, 38px); }
+.story h2 + p { margin: 14px 0 44px; max-width: 58ch; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.5; }
+.story div > p:last-child { margin-bottom: 0; }
+
+.gallery { display: flex; flex-wrap: wrap; gap: 14px; padding: clamp(20px, 3.4vw, 56px) var(--pad); background: var(--bg); }
+.gallery figure { flex: var(--r) 1 calc(var(--r) * 24vw); border-radius: 14px; overflow: hidden; }
+.gallery img, .gallery video { width: 100%; height: 100%; object-fit: cover; }
+
+.call { display: grid; gap: 40px; padding: clamp(72px, 11vh, 140px) var(--pad); background: var(--bg); color: var(--ink); }
+.call h2 { font-size: clamp(34px, 4.3vw, 70px); }
+.call ol { display: grid; gap: 28px; }
+.call li { max-width: min(24em, 76%); } .call li[data-who="resident"] { justify-self: end; text-align: right; }
+.call li p:first-child { font-weight: 640; font-stretch: 108%; font-size: clamp(22px, 2.6vw, 42px); line-height: 1.12; letter-spacing: -0.01em; }
+.call li p + p { margin-top: 6px; }
+
+.next { display: block; padding: clamp(40px, 7vh, 90px) var(--pad) clamp(48px, 8vh, 100px); background: var(--bg); color: var(--ink); font-weight: 560; text-decoration: none; }
+.next b { display: block; font-weight: 640; font-stretch: 112%; letter-spacing: -0.02em; line-height: 0.98; white-space: nowrap; font-size: min(calc((100vw - 2 * var(--pad)) / (max(var(--n), 7) * 0.66)), 150px); }
+.next:hover b { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .top { padding-top: 72px; gap: 12px; } .line { font-size: 17px; }
+  .count { max-width: 25ch; }
+  .top .cover { width: 100%; border-radius: 0; }
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .gallery figure { flex-basis: calc(var(--r) * 78vw); }
 }
