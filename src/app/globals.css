@@ -1,21 +1,31 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-  html { background: #9ccbff; color-scheme: light; -webkit-text-size-adjust: 100%; }
-  body { overflow-x: clip; background: #fff; color: #0a1f4d; font: 500 18px/1.5 var(--mona), system-ui, sans-serif; }
-  body, h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+  html { background: #ffc917; color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: clip; background: #ffc917; color: #23102f; font: 500 18px/1.5 var(--text), system-ui, sans-serif; }
+  body, h1, h2, h3, p, ol, ul, dl, dd, figure, pre { margin: 0; }
   ol, ul { padding: 0; list-style: none; }
-  img, video, svg { display: block; max-width: 100%; }
-  button { font: inherit; }
-  a { color: inherit; }
-  h1, h2, h3 { font-weight: 880; font-stretch: 125%; letter-spacing: -0.02em; line-height: 0.9; text-wrap: balance; }
+  img, video, svg { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.09em; }
+  h1, h2 { font: 400 1em/1.45 var(--display), system-ui, sans-serif; }
+  h3 { font-size: 1em; font-weight: 750; line-height: 1.2; }
   p, li, dd { text-wrap: pretty; }
-  section[id] { scroll-margin-top: 0; }
   a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  ::selection { background: #ffcf3f; color: #3a2500; }
-  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px; }
+  ::selection { background: #23102f; color: #ffc917; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
 }
+/* A wall: the canvas holds the light, everything else stands in front of it. */
+[data-wall] { position: relative; isolation: isolate; overflow: clip; color: #23102f; }
+[data-wall] > canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; }
+[data-wall][data-baked] > canvas { opacity: 1; }
+[data-wall="night"] { color: #fff3dc; background: #0c0a24 !important; }
+[data-relief] { color: var(--face); }
+/* Yellow on yellow needs its shadow, also before the light arrives or without WebGL. */
+[data-wall] :is([data-gnomon], [data-carved]) { text-shadow: .01em .012em #d39300, .02em .024em #d39300, .03em .036em #c98a00, .04em .048em #c98a00, .05em .06em #c08300; }
+[data-baked] [data-relief] { color: transparent; text-shadow: none !important; }
+[data-baked] svg[data-relief] { opacity: 0; }
+[data-panel] { transform: translate(var(--rx, 0), var(--ry, 0)); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-.skip { position: fixed; z-index: 99; left: 12px; top: -70px; padding: 12px 18px; border-radius: 12px; background: #0a1f4d; color: #fff; }
-.skip:focus { top: 12px; }
-[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.skip { position: fixed; z-index: 99; left: 12px; top: -80px; padding: 12px 18px; border-radius: 10px; background: #23102f; color: #ffc917; }
+.skip:focus { top: 12px; }

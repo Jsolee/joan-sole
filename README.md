@@ -1,15 +1,19 @@
 # joan-sole.com
 
-Personal portfolio of Joan Solé, fullstack developer in Barcelona. The home page is a phone you can use, with his real apps on it.
+Personal portfolio of Joan Solé, fullstack developer in Barcelona.
 
-Next.js 16 (App Router, fully static) and React 19, with no other runtime dependencies. Plain CSS and CSS modules. One typeface, Mona Sans, on its width axis.
+**The idea:** "Solé" has the sun in it, and the accent on the é is the gnomon of a working sundial. The name stands in relief on a painted wall, lit by Barcelona's real sun, and the shadow of the accent points at the projects. Point at one and the shadow swings to it while the wall takes its colour. The sun keeps turning as you scroll, and the page ends at night, with a lamp in your hand.
+
+Next.js 16 (App Router, fully static) and React 19, with no other runtime dependencies. The light is one small WebGL2 renderer written for this site.
 
 ```bash
 npm install
 npm run dev
 ```
 
-- Copy and project data: `src/content.ts`. Order and screen colours of the apps: `src/apps.ts`
-- The phone: `src/components/Phone.tsx` (home screen), `Device.tsx` (frame), `Inside.tsx` (what each app does). Under 860 px the frame goes and the site is the phone
-- Rest of the home page: `Laptop.tsx`, `Kit.tsx`, `Sections.tsx`
+- Copy and project data: `src/content.ts`. Order and paint of each project: `src/walls.ts`
+- The light: `src/wall`. `engine.ts` reads each section's own DOM (`data-relief` for headings, cut-outs and SVG, `data-panel` for pictures) and turns it into distance fields (`sdf.ts`). `shader.ts` traces the relief and its shadows. The text stays real: selectable, readable by a screen reader, and visible without WebGL
+- Sections: `src/components`. `Wall.tsx` paints any section, `Hero.tsx` is the sundial
 - Project pages: `src/app/work/[slug]`
+- To see another hour, add `?sun=09:30` or `?sun=night` to the address
+- Share images are screenshots of the site itself, in `public/og`. Take them again if the home page or a project's page changes
