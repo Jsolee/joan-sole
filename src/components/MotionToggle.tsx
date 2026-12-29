@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-// The films loop for more than five seconds, so they need a pause (WCAG 2.2.2).
+// Some of it moves for more than five seconds, so it needs a pause (WCAG 2.2.2).
 const subscribe = (cb: () => void) => {
   addEventListener("motion:change", cb);
   return () => removeEventListener("motion:change", cb);
@@ -18,5 +18,5 @@ export default function MotionToggle() {
     } catch {}
     dispatchEvent(new Event("motion:change"));
   };
-  return <button type="button" onClick={toggle}>{on ? "Pause the films" : "Play the films"}</button>;
+  return <button type="button" onClick={toggle}>{on ? "Pause motion" : "Play motion"}</button>;
 }
